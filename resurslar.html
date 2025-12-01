@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Algoritmik Tafakkur - O'quv Resurslari</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      :root {
+        --primary: #4f46e5;
+        --secondary: #06b6d4;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --light: #f8fafc;
+        --dark: #1e293b;
+        --gray: #64748b;
+        --radius: 10px;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      body {
+        background: linear-gradient(135deg, #f0f4ff 0%, #f0f9ff 100%);
+        color: var(--dark);
+        min-height: 100vh;
+        padding-bottom: 3rem;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      header {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        color: white;
+        padding: 2.5rem 0;
+        text-align: center;
+        border-radius: 0 0 var(--radius) var(--radius);
+        margin-bottom: 3rem;
+        box-shadow: var(--shadow);
+      }
+
+      header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      header p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      /* Navigation */
+      .nav-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-bottom: 3rem;
+        flex-wrap: wrap;
+      }
+
+      .tab-btn {
+        background: white;
+        border: 2px solid transparent;
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        font-weight: 600;
+        color: var(--primary);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: var(--shadow);
+      }
+
+      .tab-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .tab-btn.active {
+        background: var(--primary);
+        color: white;
+        border-color: white;
+      }
+
+      /* Content Sections */
+      .content-section {
+        display: none;
+        animation: fadeIn 0.5s ease;
+      }
+
+      .content-section.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Resource Grid */
+      .resource-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      @media (max-width: 768px) {
+        .resource-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Resource Card */
+      .resource-card {
+        background: white;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .resource-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .resource-header {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        color: white;
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .resource-icon {
+        font-size: 2rem;
+        background: rgba(255, 255, 255, 0.2);
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .resource-content {
+        padding: 1.5rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .resource-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: var(--dark);
+      }
+
+      .resource-description {
+        color: var(--gray);
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+        flex-grow: 1;
+      }
+
+      .resource-features {
+        list-style: none;
+        margin-bottom: 1.5rem;
+      }
+
+      .resource-features li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 0.5rem;
+        color: var(--dark);
+      }
+
+      .resource-features li i {
+        color: var(--success);
+      }
+
+      .resource-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: auto;
+      }
+
+      .btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--radius);
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex: 1;
+        text-align: center;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+        border: 2px solid var(--primary);
+      }
+
+      .btn-primary:hover {
+        background: var(--secondary);
+        border-color: var(--secondary);
+        transform: translateY(-2px);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--primary);
+        border: 2px solid var(--primary);
+      }
+
+      .btn-outline:hover {
+        background: var(--primary);
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      /* Platform Cards */
+      .platform-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .platform-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 2rem;
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+        border-top: 4px solid var(--primary);
+      }
+
+      .platform-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .platform-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+
+      .platform-name {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--primary);
+      }
+
+      /* Video Gallery */
+      .video-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .video-card {
+        background: white;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+      }
+
+      .video-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .video-thumbnail {
+        height: 180px;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 4rem;
+        position: relative;
+      }
+
+      .video-thumbnail:after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 60px;
+        height: 60px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Font Awesome 6 Free";
+        content: "\f04b";
+        font-weight: 900;
+        color: var(--primary);
+        font-size: 1.5rem;
+        padding-left: 5px;
+      }
+
+      .video-info {
+        padding: 1.5rem;
+      }
+
+      .video-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--dark);
+      }
+
+      .video-meta {
+        color: var(--gray);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        display: flex;
+        gap: 1rem;
+      }
+
+      /* Books Section */
+      .books-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .book-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 2rem;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+        border-left: 5px solid var(--success);
+      }
+
+      .book-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .book-icon {
+        font-size: 2.5rem;
+        color: var(--success);
+        margin-bottom: 1rem;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        margin-top: 4rem;
+        padding: 2rem;
+        color: var(--gray);
+        border-top: 1px solid #e2e8f0;
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a {
+        color: var(--primary);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* Utility */
+      .section-title {
+        font-size: 1.8rem;
+        color: var(--primary);
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      .mb-3 {
+        margin-bottom: 3rem;
+      }
+
+      .mt-3 {
+        margin-top: 3rem;
+      }
+      button{
+        cursor: pointer;
+        padding: 10px 20px;
+        background-color: #0056d2;
+        color: white;
+        size: bold;
+        border: none;
+        border-radius: 30px;
+        
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <a href="index.html"><button>Asosiy Sahifa</button></a>
+        <h1>
+          <i class="fas fa-book-open"></i>
+          Algoritmik Tafakkur Resurslari
+        </h1>
+        <p>
+          Dasturlash va algoritmlarni o'rganish uchun eng yaxshi manbalar,
+          kurslar va o'quv materiallari
+        </p>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Navigation Tabs -->
+      <div class="nav-tabs">
+        <button class="tab-btn active" data-tab="flowchart">
+          <i class="fas fa-project-diagram"></i>
+          Flowchart Asoslari
+        </button>
+        <button class="tab-btn" data-tab="books">
+          <i class="fas fa-book"></i>
+          Algoritmlar Darsligi
+        </button>
+        <button class="tab-btn" data-tab="courses">
+          <i class="fas fa-laptop-code"></i>
+          Interaktiv Kurslar
+        </button>
+        <button class="tab-btn" data-tab="videos">
+          <i class="fas fa-video"></i>
+          Video Darslar
+        </button>
+      </div>
+
+      <!-- Flowchart Section -->
+      <section class="content-section active" id="flowchart">
+        <h2 class="section-title">
+          <i class="fas fa-project-diagram"></i>
+          Flowchart Asoslari
+        </h2>
+        <p style="color: var(--gray); margin-bottom: 2rem">
+          Algoritmlarni vizual tasvirlashning to'liq qo'llanmasi
+        </p>
+
+        <div class="resource-grid">
+          <div class="resource-card">
+            <div class="resource-header">
+              <div class="resource-icon">
+                <i class="fas fa-shapes"></i>
+              </div>
+              <h3 class="resource-title">Flowchart Elementlari</h3>
+            </div>
+            <div class="resource-content">
+              <p class="resource-description">
+                Flowchartning asosiy shakllari va ularning ma'nolari. Start/End,
+                Process, Decision va boshqa elementlarni o'rganing.
+              </p>
+              <ul class="resource-features">
+                <li>
+                  <i class="fas fa-check-circle"></i> Barcha flowchart
+                  elementlari
+                </li>
+                <li>
+                  <i class="fas fa-check-circle"></i> Misollar bilan
+                  tushuntirish
+                </li>
+                <li><i class="fas fa-check-circle"></i> Amaliy mashqlar</li>
+                <li><i class="fas fa-check-circle"></i> Cheat sheet</li>
+              </ul>
+              <div class="resource-actions">
+                <a href="#" class="btn btn-primary">
+                  <i class="fas fa-play-circle"></i> Darsni boshlash
+                </a>
+                <a href="#" class="btn btn-outline">
+                  <i class="fas fa-download"></i> PDF yuklash
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <div class="resource-header">
+              <div class="resource-icon">
+                <i class="fas fa-sitemap"></i>
+              </div>
+              <h3 class="resource-title">Algoritm Vizualizatsiyasi</h3>
+            </div>
+            <div class="resource-content">
+              <p class="resource-description">
+                Turli algoritmlarni flowchart orqali qanday tasvirlashni
+                o'rganing. Tartiblash, qidirish va boshqa algoritmlar.
+              </p>
+              <ul class="resource-features">
+                <li>
+                  <i class="fas fa-check-circle"></i> Bubble Sort flowchart
+                </li>
+                <li>
+                  <i class="fas fa-check-circle"></i> Binary Search diagrammasi
+                </li>
+                <li>
+                  <i class="fas fa-check-circle"></i> Rekursiya vizualizatsiyasi
+                </li>
+                <li><i class="fas fa-check-circle"></i> Interaktiv misollar</li>
+              </ul>
+              <div class="resource-actions">
+                <a href="#" class="btn btn-primary">
+                  <i class="fas fa-eye"></i> Vizualizatsiyalar
+                </a>
+                <a href="#" class="btn btn-outline">
+                  <i class="fas fa-pencil-alt"></i> Mashqlar
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <div class="resource-header">
+              <div class="resource-icon">
+                <i class="fas fa-tools"></i>
+              </div>
+              <h3 class="resource-title">Flowchart Vositalari</h3>
+            </div>
+            <div class="resource-content">
+              <p class="resource-description">
+                Onlayn va oflayn flowchart yaratish vositalari. Bepul va pullik
+                variantlar, ularning imkoniyatlari.
+              </p>
+              <ul class="resource-features">
+                <li><i class="fas fa-check-circle"></i> Lucidchart</li>
+                <li><i class="fas fa-check-circle"></i> Draw.io</li>
+                <li><i class="fas fa-check-circle"></i> Microsoft Visio</li>
+                <li><i class="fas fa-check-circle"></i> Onlayn vositalar</li>
+              </ul>
+              <div class="resource-actions">
+                <a href="#" class="btn btn-primary">
+                  <i class="fas fa-external-link-alt"></i> Vositalarga o'tish
+                </a>
+                <a href="#" class="btn btn-outline">
+                  <i class="fas fa-compare"></i> Solishtirish
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Books Section -->
+      <section class="content-section" id="books">
+        <h2 class="section-title">
+          <i class="fas fa-book"></i>
+          Algoritmlar Darsligi
+        </h2>
+        <p style="color: var(--gray); margin-bottom: 2rem">
+          Algoritmlar va ma'lumot tuzilmalari haqida to'liq qo'llanma
+        </p>
+
+        <div class="books-section">
+          <div class="book-card">
+            <div class="book-icon">
+              <i class="fas fa-brain"></i>
+            </div>
+            <h3>Algoritmlarga Kirish</h3>
+            <p style="color: var(--gray); margin: 1rem 0">
+              Asosiy algoritmik tushunchalar va ularning amaliy qo'llanilishi.
+            </p>
+            <ul style="list-style: none; margin: 1rem 0">
+              <li>
+                <i class="fas fa-check text-success"></i> Algoritm murakkabligi
+              </li>
+              <li>
+                <i class="fas fa-check text-success"></i> Asosiy tartiblash
+                algoritmlari
+              </li>
+              <li>
+                <i class="fas fa-check text-success"></i> Qidirish algoritmlari
+              </li>
+            </ul>
+            <a href="#" class="btn btn-primary" style="margin-top: 1rem">
+              <i class="fas fa-book-open"></i> O'qishni boshlash
+            </a>
+          </div>
+
+          <div class="book-card">
+            <div class="book-icon">
+              <i class="fas fa-code-branch"></i>
+            </div>
+            <h3>Ma'lumot Tuzilmalari</h3>
+            <p style="color: var(--gray); margin: 1rem 0">
+              Massivlar, ro'yxatlar, steklar, navbatlar va daraxtlar.
+            </p>
+            <ul style="list-style: none; margin: 1rem 0">
+              <li>
+                <i class="fas fa-check text-success"></i> Linear ma'lumot
+                tuzilmalari
+              </li>
+              <li>
+                <i class="fas fa-check text-success"></i> Daraxtlar va graflar
+              </li>
+              <li><i class="fas fa-check text-success"></i> Hash jadvallari</li>
+            </ul>
+            <a href="#" class="btn btn-primary" style="margin-top: 1rem">
+              <i class="fas fa-book-open"></i> O'qishni boshlash
+            </a>
+          </div>
+
+          <div class="book-card">
+            <div class="book-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>Katta Ma'lumotlar Algoritmlari</h3>
+            <p style="color: var(--gray); margin: 1rem 0">
+              Katta hajmdagi ma'lumotlar bilan ishlash algoritmlari.
+            </p>
+            <ul style="list-style: none; margin: 1rem 0">
+              <li>
+                <i class="fas fa-check text-success"></i> Dynamic Programming
+              </li>
+              <li>
+                <i class="fas fa-check text-success"></i> Greedy algoritmlari
+              </li>
+              <li>
+                <i class="fas fa-check text-success"></i> Graph algoritmlari
+              </li>
+            </ul>
+            <a href="#" class="btn btn-primary" style="margin-top: 1rem">
+              <i class="fas fa-book-open"></i> O'qishni boshlash
+            </a>
+          </div>
+        </div>
+
+        <div
+          class="mt-3"
+          style="background: white; padding: 2rem; border-radius: var(--radius)"
+        >
+          <h3 style="color: var(--primary); margin-bottom: 1rem">
+            <i class="fas fa-download"></i> Qo'shimcha Materiallar
+          </h3>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+              gap: 1rem;
+            "
+          >
+            <a
+              href="#"
+              style="
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 1rem;
+                background: var(--light);
+                border-radius: var(--radius);
+                text-decoration: none;
+                color: var(--dark);
+              "
+            >
+              <i class="fas fa-file-pdf" style="color: var(--danger)"></i>
+              Algoritmlar PDF
+            </a>
+            <a
+              href="#"
+              style="
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 1rem;
+                background: var(--light);
+                border-radius: var(--radius);
+                text-decoration: none;
+                color: var(--dark);
+              "
+            >
+              <i class="fas fa-file-code" style="color: var(--success)"></i>
+              Kod Namunalari
+            </a>
+            <a
+              href="#"
+              style="
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 1rem;
+                background: var(--light);
+                border-radius: var(--radius);
+                text-decoration: none;
+                color: var(--dark);
+              "
+            >
+              <i
+                class="fas fa-clipboard-list"
+                style="color: var(--warning)"
+              ></i>
+              Test Topshiriqlari
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Courses Section -->
+      <section class="content-section" id="courses">
+        <h2 class="section-title">
+          <i class="fas fa-laptop-code"></i>
+          Interaktiv Kurslar
+        </h2>
+        <p style="color: var(--gray); margin-bottom: 2rem">
+          Khan Academy, Code.org, FreeCodeCamp platformalaridagi kurslar
+        </p>
+
+        <div class="platform-cards">
+          <div class="platform-card">
+            <div class="platform-icon" style="color: #14a800">
+              <i class="fab fa-kickstarter"></i>
+            </div>
+            <h3 class="platform-name">Khan Academy</h3>
+            <p style="color: var(--gray); margin-bottom: 1.5rem">
+              Bepul, yuqori sifatli ta'lim platformasi
+            </p>
+            <div style="text-align: left; margin-bottom: 1.5rem">
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  margin-bottom: 0.5rem;
+                "
+              >
+                <i class="fas fa-check" style="color: var(--success)"></i>
+                <span>Kompyuter faniga kirish</span>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  margin-bottom: 0.5rem;
+                "
+              >
+                <i class="fas fa-check" style="color: var(--success)"></i>
+                <span>Algoritmlar va dasturlash</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <i class="fas fa-check" style="color: var(--success)"></i>
+                <span>JavaScript asoslari</span>
+              </div>
+            </div>
+            <a
+              href="https://www.khanacademy.org"
+              target="_blank"
+              class="btn btn-primary"
+            >
+              <i class="fas fa-external-link-alt"></i> Saytga o'tish
+            </a>
+          </div>
+
+          <div class="platform-card">
+            <div class="platform-icon" style="color: #0066ff">
+              <i class="fas fa-code"></i>
+            </div>
+            <h3 class="platform-name">Code.org</h3>
+            <p style="color: var(--gray); margin-bottom: 1.5rem">
+              Boshlang'ich darajadagi dasturlash kurslari
+            </p>
+            <div style="text-align: left; margin-bottom: 1.5rem">
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  margin-bottom: 0.5rem;
+                "
+              >
+                <i class="fas fa-check" style="color: var(--success)"></i>
+                <span>Block-based dasturlash</span>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  margin-bottom: 0.5rem;
+                "
+              >
+                <i class="fas fa-check" style="color: var(--success)"></i>
+                <span>Algoritmik fikrlash</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <i class="fas fa-check" style="color: var(--success)"></i>
+                <span>O'yinlar orqali o'rganish</span>
+              </div>
+            </div>
+            <a href="https://code.org" target="_blank" class="btn btn-primary">
+              <i class="fas fa-external-link-alt"></i> Saytga o'tish
+            </a>
+          </div>
+
+          <div class="platform-card">
+            <div class="platform-icon" style="color: #0a0a23">
+              <i class="fab fa-free-code-camp"></i>
+            </div>
+            <h3 class="platform-name">FreeCodeCamp</h3>
+            <p style="color: var(--gray); margin-bottom: 1.5rem">
+              Amaliy loyihalar orqali dasturlash
+            </p>
+            <div style="text-align: left; margin-bottom: 1.5rem">
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  margin-bottom: 0.5rem;
+                "
+              >
+                <i class="fas fa-check" style="color: var(--success)"></i>
+                <span>JavaScript algoritmlari</span>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  margin-bottom: 0.5rem;
+                "
+              >
+                <i class="fas fa-check" style="color: var(--success)"></i>
+                <span>Ma'lumot tuzilmalari</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px">
+                <i class="fas fa-check" style="color: var(--success)"></i>
+                <span>Loyihalar bilan amaliyot</span>
+              </div>
+            </div>
+            <a
+              href="https://www.freecodecamp.org"
+              target="_blank"
+              class="btn btn-primary"
+            >
+              <i class="fas fa-external-link-alt"></i> Saytga o'tish
+            </a>
+          </div>
+        </div>
+
+        <div
+          class="mt-3"
+          style="background: white; padding: 2rem; border-radius: var(--radius)"
+        >
+          <h3 style="color: var(--primary); margin-bottom: 1rem">
+            <i class="fas fa-graduation-cap"></i> Qo'shimcha Platformalar
+          </h3>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+              gap: 1rem;
+            "
+          >
+            <a
+              href="#"
+              style="
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                padding: 1rem;
+                background: var(--light);
+                border-radius: var(--radius);
+                text-decoration: none;
+                color: var(--dark);
+                transition: all 0.3s ease;
+              "
+            >
+              <i
+                class="fab fa-udemy"
+                style="color: #a435f0; font-size: 1.5rem"
+              ></i>
+              <div>
+                <strong>Udemy</strong>
+                <div style="font-size: 0.9rem; color: var(--gray)">
+                  Video kurslar
+                </div>
+              </div>
+            </a>
+            <a
+              href="#"
+              style="
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                padding: 1rem;
+                background: var(--light);
+                border-radius: var(--radius);
+                text-decoration: none;
+                color: var(--dark);
+                transition: all 0.3s ease;
+              "
+            >
+              <i
+                class="fab fa-coursera"
+                style="color: #0056d2; font-size: 1.5rem"
+              ></i>
+              <div>
+                <strong>Coursera</strong>
+                <div style="font-size: 0.9rem; color: var(--gray)">
+                  Universitet kurslari
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Videos Section -->
+      <section class="content-section" id="videos">
+        <h2 class="section-title">
+          <i class="fas fa-video"></i>
+          Video Darslar
+        </h2>
+        <p style="color: var(--gray); margin-bottom: 2rem">
+          Algoritmlarni tushuntiruvchi animatsion video darslar
+        </p>
+
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-thumbnail">
+              <!-- Video icon will be added via CSS -->
+            </div>
+            <div class="video-info">
+              <h3 class="video-title">Algoritmlarga Kirish</h3>
+              <div class="video-meta">
+                <span><i class="far fa-clock"></i> 15:23</span>
+                <span><i class="far fa-eye"></i> Boshlang'ich</span>
+              </div>
+              <p style="color: var(--gray); font-size: 0.95rem">
+                Algoritm nima? Qanday ishlaydi? Hayotiy misollar bilan
+                tushuntirish.
+              </p>
+              <a
+                href="#"
+                class="btn btn-outline"
+                style="margin-top: 1rem; width: 100%"
+              >
+                <i class="fas fa-play"></i> Ko'rish
+              </a>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div
+              class="video-thumbnail"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  var(--success) 0%,
+                  var(--secondary) 100%
+                );
+              "
+            ></div>
+            <div class="video-info">
+              <h3 class="video-title">Tartiblash Algoritmlari</h3>
+              <div class="video-meta">
+                <span><i class="far fa-clock"></i> 22:45</span>
+                <span><i class="far fa-eye"></i> O'rta</span>
+              </div>
+              <p style="color: var(--gray); font-size: 0.95rem">
+                Bubble Sort, Selection Sort, Insertion Sort - vizual
+                animatsiyalar bilan.
+              </p>
+              <a
+                href="#"
+                class="btn btn-outline"
+                style="margin-top: 1rem; width: 100%"
+              >
+                <i class="fas fa-play"></i> Ko'rish
+              </a>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div
+              class="video-thumbnail"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  var(--warning) 0%,
+                  var(--danger) 100%
+                );
+              "
+            ></div>
+            <div class="video-info">
+              <h3 class="video-title">Qidirish Algoritmlari</h3>
+              <div class="video-meta">
+                <span><i class="far fa-clock"></i> 18:30</span>
+                <span><i class="far fa-eye"></i> O'rta</span>
+              </div>
+              <p style="color: var(--gray); font-size: 0.95rem">
+                Linear Search va Binary Search algoritmlari, ularning farqlari
+                va qo'llanilishi.
+              </p>
+              <a
+                href="#"
+                class="btn btn-outline"
+                style="margin-top: 1rem; width: 100%"
+              >
+                <i class="fas fa-play"></i> Ko'rish
+              </a>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div
+              class="video-thumbnail"
+              style="
+                background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+              "
+            ></div>
+            <div class="video-info">
+              <h3 class="video-title">Ma'lumot Tuzilmalari</h3>
+              <div class="video-meta">
+                <span><i class="far fa-clock"></i> 25:15</span>
+                <span><i class="far fa-eye"></i> Murakkab</span>
+              </div>
+              <p style="color: var(--gray); font-size: 0.95rem">
+                Massivlar, Ro'yxatlar, Stack va Queue tushunchalari, ularning
+                ishlash prinsiplari.
+              </p>
+              <a
+                href="#"
+                class="btn btn-outline"
+                style="margin-top: 1rem; width: 100%"
+              >
+                <i class="fas fa-play"></i> Ko'rish
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3 text-center">
+          <h3 style="color: var(--primary); margin-bottom: 1rem">
+            <i class="fab fa-youtube"></i> YouTube Kanallar
+          </h3>
+          <div
+            style="
+              display: flex;
+              justify-content: center;
+              gap: 2rem;
+              flex-wrap: wrap;
+            "
+          >
+            <a
+              href="#"
+              style="
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 1rem 2rem;
+                background: white;
+                border-radius: var(--radius);
+                text-decoration: none;
+                color: var(--dark);
+                box-shadow: var(--shadow);
+              "
+            >
+              <i class="fab fa-youtube" style="color: #ff0000"></i>
+              <span>FreeCodeCamp</span>
+            </a>
+            <a
+              href="#"
+              style="
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 1rem 2rem;
+                background: white;
+                border-radius: var(--radius);
+                text-decoration: none;
+                color: var(--dark);
+                box-shadow: var(--shadow);
+              "
+            >
+              <i class="fab fa-youtube" style="color: #ff0000"></i>
+              <span>Traversy Media</span>
+            </a>
+            <a
+              href="#"
+              style="
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 1rem 2rem;
+                background: white;
+                border-radius: var(--radius);
+                text-decoration: none;
+                color: var(--dark);
+                box-shadow: var(--shadow);
+              "
+            >
+              <i class="fab fa-youtube" style="color: #ff0000"></i>
+              <span>CS Dojo</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="mt-3">
+        <p>
+          © 2025 Algoritmik Tafakkur Platformasi. Barcha huquqlar himoyalangan.
+        </p>
+        <div class="footer-links">
+          <a href="#"><i class="fas fa-home"></i> Asosiy sahifa</a>
+          <a href="#"><i class="fas fa-info-circle"></i> Biz haqimizda</a>
+          <a href="#"><i class="fas fa-envelope"></i> Aloqa</a>
+          <a href="#"><i class="fas fa-shield-alt"></i> Maxfiylik</a>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // Tab navigation
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const contentSections = document.querySelectorAll(".content-section");
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tabId = btn.getAttribute("data-tab");
+
+          // Remove active class from all buttons and sections
+          tabBtns.forEach((b) => b.classList.remove("active"));
+          contentSections.forEach((section) =>
+            section.classList.remove("active")
+          );
+
+          // Add active class to clicked button and corresponding section
+          btn.classList.add("active");
+          document.getElementById(tabId).classList.add("active");
+        });
+      });
+
+      // Add hover effects to cards
+      document
+        .querySelectorAll(
+          ".resource-card, .platform-card, .video-card, .book-card"
+        )
+        .forEach((card) => {
+          card.addEventListener("mouseenter", () => {
+            card.style.transform = "translateY(-5px)";
+          });
+
+          card.addEventListener("mouseleave", () => {
+            card.style.transform = "translateY(0)";
+          });
+        });
+
+      // Demo video play functionality
+      document.querySelectorAll(".btn-outline").forEach((btn) => {
+        if (btn.textContent.includes("Ko'rish")) {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            alert(
+              "Video demo rejimida. Haqiqiy video platformaga yo'naltiriladi."
+            );
+          });
+        }
+      });
+
+      // Platform links
+      document.querySelectorAll(".platform-card a").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const platform = link
+            .closest(".platform-card")
+            .querySelector(".platform-name").textContent;
+          alert(`"${platform}" platformasiga yo'naltirilmoqda... (Demo)`);
+        });
+      });
+    </script>
+  </body>
+</html>

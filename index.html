@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Algoritmik Tafakkurni Rivojlantirish — Kurs</title>
+    <meta
+      name="description"
+      content="INFORMATIKA FANIDA ALGORITMIK TAFAKKURNI RIVOJLANTIRISH METODLARI — metodlar, darslar, mashqlar va interaktiv o'yinlar."
+    />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Loading screen -->
+    <div id="loading" class="loading-screen" aria-hidden="false">
+      <div class="loading-spinner" role="status" aria-live="polite">
+        <svg
+          class="spinner"
+          width="64"
+          height="64"
+          viewBox="0 0 50 50"
+          aria-hidden="true"
+        >
+          <circle
+            cx="25"
+            cy="25"
+            r="20"
+            fill="none"
+            stroke-width="5"
+            stroke="#ddd"
+          />
+          <path
+            d="M25 5 a20 20 0 0 1 0 40"
+            fill="none"
+            stroke="#3b82f6"
+            stroke-width="5"
+            stroke-linecap="round"
+          ></path>
+        </svg>
+        <p>Algoritmik tafakkur yuklanmoqda...</p>
+      </div>
+    </div>
+
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <a class="brand" href="#home"
+          >Algoritmika<span class="brand-accent">+</span></a
+        >
+        <nav class="main-nav" aria-label="Asosiy menyu">
+          <a href="#home" class="nav-link active">Bosh sahifa</a>
+          <a href="#methods" class="nav-link">Metodlar</a>
+          <a href="#lessons" class="nav-link">Darslar</a>
+          <a href="#exercises" class="nav-link">Mashqlar</a>
+          <a href="#games" class="nav-link">O'yinlar</a>
+          <a href="#leaderboard" class="nav-link">Leaderboard</a>
+          <a href="#resources" class="nav-link">Resurslar</a>
+          <a href="#contact" class="nav-link">Kontakt</a>
+        </nav>
+        <div class="actions">
+          <button
+            id="theme-toggle"
+            class="icon-btn"
+            aria-pressed="false"
+            title="Mavzuni almashtirish"
+          >
+            <i class="fas fa-moon"></i>
+            <span class="sr-only">Mavzuni almashtirish</span>
+          </button>
+          <button class="menu-toggle" aria-label="Menyu" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Progress bar -->
+    <div class="progress-container" aria-hidden="true">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <main>
+      <!-- HERO / Intro -->
+      <section id="home" class="hero section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1>
+              INFORMATIKA FANIDA ALGORITMIK TAFAKKURNI RIVOJLANTIRISH METODLARI
+            </h1>
+            <p class="lead">
+              Nazariyadan amaliyotgacha — vizualizatsiya, o'yinlar, darslar va
+              mashqlar orqali algoritmik fikrlashni rivojlantiring.
+            </p>
+            <div class="cta-row">
+              <a class="btn primary" href="#lessons">Darslardan boshlash</a>
+              <a class="btn ghost" href="#games">O'yinlarga o'tish</a>
+              <a class="btn outline" href="#methods">Metodlarni o'rganish</a>
+            </div>
+            <div class="quick-badges">
+              <span class="badge"
+                ><i class="fas fa-gamepad"></i> Interaktiv o'yinlar</span
+              >
+              <span class="badge"
+                ><i class="fas fa-chart-line"></i> Local progress</span
+              >
+              <span class="badge"
+                ><i class="fas fa-mobile-alt"></i> Responsive dizayn</span
+              >
+              <span class="badge"
+                ><i class="fas fa-code"></i> Real kod misollar</span
+              >
+            </div>
+          </div>
+          <div class="hero-panel">
+            <div
+              class="hero-stats"
+              role="region"
+              aria-label="Foydalanuvchi statistikasi"
+            >
+              <div class="stat-card">
+                <div class="stat-icon">
+                  <i class="fas fa-code"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 id="stat-played">0</h3>
+                  <p class="muted">Bajarilgan mashqlar</p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon">
+                  <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 id="stat-streak">0</h3>
+                  <p class="muted">Kunlik ketma-ketlik</p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon">
+                  <i class="fas fa-trophy"></i>
+                </div>
+                <div class="stat-content">
+                  <h3 id="stat-level">1</h3>
+                  <p class="muted">Daraja</p>
+                </div>
+              </div>
+            </div>
+            <div class="feature-list card">
+              <h4><i class="fas fa-rocket"></i> Yangi qo'shimchalar</h4>
+              <ul>
+                <li>
+                  <i class="fas fa-book-open"></i> Lessons (bosqichma-bosqich)
+                </li>
+                <li>
+                  <i class="fas fa-pencil-alt"></i> Exercises (amaliy
+                  topshiriqlar)
+                </li>
+                <li>
+                  <i class="fas fa-chart-bar"></i> Leaderboard — sinov
+                  natijalari
+                </li>
+                <li><i class="fas fa-palette"></i> Dark/Light rejim</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- METHODS -->
+      <section id="methods" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Metodlar va yondashuvlar</h2>
+            <p class="lead">
+              Algoritmik tafakkurni rivojlantirish uchun tavsiya etilgan
+              principlar.
+            </p>
+          </div>
+          <div class="cards-grid">
+            <!-- cards (unchanged) -->
+            <article class="card">
+              <div class="card-icon">
+                <i class="fas fa-cogs"></i>
+              </div>
+              <h3>Dekonstruktsiya</h3>
+              <p>Katta vazifani kichik bo'limlarga bo'lib tahlil qilish.</p>
+              <a href="Dekonstruktsiya.html" class="card-link"
+                >Batafsil <i class="fas fa-arrow-right"></i
+              ></a>
+            </article>
+            <article class="card">
+              <div class="card-icon">
+                <i class="fas fa-chart-bar"></i>
+              </div>
+              <h3>Vizualizatsiya</h3>
+              <p>
+                Flowchart va qadamli diagrammalar orqali algoritm oqimini
+                ko'rsatish.
+              </p>
+              <a href="vizual.html" class="card-link"
+                >Batafsil <i class="fas fa-arrow-right"></i
+              ></a>
+            </article>
+            <article class="card">
+              <div class="card-icon">
+                <i class="fas fa-gamepad"></i>
+              </div>
+              <h3>O'yinlashtirish</h3>
+              <p>
+                Gamification orqali fikrlashni qiziqarli va motivatsion qilish.
+              </p>
+              <a href="#games" class="card-link"
+                >Batafsil <i class="fas fa-arrow-right"></i
+              ></a>
+            </article>
+            <article class="card">
+              <div class="card-icon">
+                <i class="fas fa-bug"></i>
+              </div>
+              <h3>Debugging</h3>
+              <p>Xatolarni topish va tuzatish jarayonlarini o'rgatish.</p>
+              <a href="#game-debug" class="card-link"
+                >Batafsil <i class="fas fa-arrow-right"></i
+              ></a>
+            </article>
+            <article class="card">
+              <div class="card-icon">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <h3>Metrika</h3>
+              <p>Algoritmlarning vaqt va xotira murakkabligini baholash.</p>
+              <a href="#" class="card-link"
+                >Batafsil <i class="fas fa-arrow-right"></i
+              ></a>
+            </article>
+            <article class="card">
+              <div class="card-icon">
+                <i class="fas fa-project-diagram"></i>
+              </div>
+              <h3>Loyiha asosida o'rganish</h3>
+              <p>Muammoni real loyihada echish orqali bilimni mustahkamlash.</p>
+              <a href="#" class="card-link"
+                >Batafsil <i class="fas fa-arrow-right"></i
+              ></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- LESSONS (kept structure, small ARIA improvements) -->
+      <section id="lessons" class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <h2>Darslar</h2>
+            <p class="lead">
+              Bosqichma-bosqich darslar — har bir darsda nazariya, misollar va
+              mini-mashqlar mavjud.
+            </p>
+          </div>
+
+          <div class="lessons-list" role="list">
+            <div class="lesson-card card" data-lesson="1" role="listitem">
+              <div class="lesson-header">
+                <div class="lesson-number">Dars 1</div>
+                <div class="lesson-progress" aria-hidden="true">
+                  <div class="progress-circle" data-progress="80"></div>
+                  <span>80%</span>
+                </div>
+              </div>
+              <h3>Algoritm tushunchasi va pseudo-kod</h3>
+              <p>Algoritm nima, qanday yoziladi, oddiy masala misoli bilan.</p>
+              <div class="lesson-tags">
+                <span class="tag beginner">Boshlang'ich</span>
+                <span class="tag time"
+                  ><i class="far fa-clock"></i> 20 daqiqa</span
+                >
+              </div>
+              <div class="lesson-actions">
+                <a
+                  class="btn small primary start-ex"
+                  href="#exercises"
+                  data-exercise="1"
+                >
+                  <i class="fas fa-play-circle"></i> Mashqni boshlash
+                </a>
+                <button
+                  class="btn small outline lesson-details-btn"
+                  data-lesson="1"
+                >
+                  <i class="fas fa-info-circle"></i> Batafsil
+                </button>
+              </div>
+            </div>
+
+            <div class="lesson-card card" data-lesson="2" role="listitem">
+              <div class="lesson-header">
+                <div class="lesson-number">Dars 2</div>
+                <div class="lesson-progress" aria-hidden="true">
+                  <div class="progress-circle" data-progress="45"></div>
+                  <span>45%</span>
+                </div>
+              </div>
+              <h3>Shartlar va sikllar</h3>
+              <p>If/else, for va while misollari bilan. Siklni tasvirlash.</p>
+              <div class="lesson-tags">
+                <span class="tag intermediate">O'rta</span>
+                <span class="tag time"
+                  ><i class="far fa-clock"></i> 30 daqiqa</span
+                >
+              </div>
+              <div class="lesson-actions">
+                <a
+                  class="btn small primary start-ex"
+                  href="#exercises"
+                  data-exercise="2"
+                >
+                  <i class="fas fa-play-circle"></i> Mashqni boshlash
+                </a>
+                <button
+                  class="btn small outline lesson-details-btn"
+                  data-lesson="2"
+                >
+                  <i class="fas fa-info-circle"></i> Batafsil
+                </button>
+              </div>
+            </div>
+
+            <div class="lesson-card card" data-lesson="3" role="listitem">
+              <div class="lesson-header">
+                <div class="lesson-number">Dars 3</div>
+                <div class="lesson-progress" aria-hidden="true">
+                  <div class="progress-circle" data-progress="10"></div>
+                  <span>10%</span>
+                </div>
+              </div>
+              <h3>Ma'lumot tuzilmalari (array, queue)</h3>
+              <p>
+                Massiv, stek va navbat tushunchalari, ularni qayerda ishlatish.
+              </p>
+              <div class="lesson-tags">
+                <span class="tag advanced">Qiyin</span>
+                <span class="tag time"
+                  ><i class="far fa-clock"></i> 40 daqiqa</span
+                >
+              </div>
+              <div class="lesson-actions">
+                <a
+                  class="btn small primary start-ex"
+                  href="#exercises"
+                  data-exercise="3"
+                >
+                  <i class="fas fa-play-circle"></i> Mashqni boshlash
+                </a>
+                <button
+                  class="btn small outline lesson-details-btn"
+                  data-lesson="3"
+                >
+                  <i class="fas fa-info-circle"></i> Batafsil
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXERCISES -->
+      <section id="exercises" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Mashqlar</h2>
+            <p class="lead">
+              Amaliy topshiriqlar: daraja tanlang, bajarib progressni oling.
+            </p>
+          </div>
+
+          <div class="ex-grid">
+            <div class="exercise card active" id="exercise-1">
+              <div class="exercise-header">
+                <h4>1. Qadamlarni tartiblash (Choy tayyorlash)</h4>
+                <div class="difficulty beginner">Boshlang'ich</div>
+              </div>
+              <p class="muted">
+                Drag & drop orqali to'g'ri tartibga keltiring.
+              </p>
+              <div class="drag-instructions">
+                <p>
+                  <i class="fas fa-hand-point-up"></i> Qadamlarni sudrab,
+                  to'g'ri tartibda joylashtiring
+                </p>
+              </div>
+              <ul
+                id="ex-steps"
+                class="steps-list sortable"
+                aria-label="Qadamlar"
+              >
+                <li data-id="3" draggable="true">Qozonni to'ldirish</li>
+                <li data-id="1" draggable="true">Qozonga suv quyish</li>
+                <li data-id="4" draggable="true">Suvni qaynatish</li>
+                <li data-id="5" draggable="true">Choyni qo'shish</li>
+                <li data-id="2" draggable="true">Piyolaga quyish</li>
+                <li data-id="6" draggable="true">Shakar qo'shish</li>
+              </ul>
+              <div class="ex-controls">
+                <button id="ex-shuffle" class="btn">
+                  <i class="fas fa-random"></i> Aralashtirish
+                </button>
+                <button id="ex-check" class="btn primary">
+                  <i class="fas fa-check-circle"></i> Baholash
+                </button>
+                <button id="ex-hint" class="btn ghost small">
+                  <i class="fas fa-lightbulb"></i> Maslahat
+                </button>
+                <div id="ex-result" class="ex-result" aria-live="polite"></div>
+              </div>
+              <div class="ex-hint-box hidden" id="hint-box">
+                <p>
+                  <strong>Maslahat:</strong> Avval qozonga suv quyish kerak,
+                  keyin uni qaynatish, so'ngra choy qo'shish.
+                </p>
+              </div>
+            </div>
+
+            <div class="exercise card" id="exercise-2">
+              <div class="exercise-header">
+                <h4>2. Algorithm analysis (mini)</h4>
+                <div class="difficulty intermediate">O'rta</div>
+              </div>
+              <p class="muted">Berilgan algoritm qaysi murakkablikka ega?</p>
+              <div class="code-exercise">
+                <pre class="code-snippet"><code>// Loop example
+for (let i = 0; i < n; i++) {
+  for (let j = 0; j < n; j++) {
+    console.log(i, j);
+  }
+}</code></pre>
+                <div class="complexity-options">
+                  <p>
+                    Bu kodning algoritmik murakkabligi qaysi biriga mos keladi?
+                  </p>
+                  <div class="options-grid">
+                    <label class="option">
+                      <input type="radio" name="complexity" value="O(n)" />
+                      <span class="option-text"
+                        >O(n) - Chiziqli murakkablik</span
+                      >
+                    </label>
+                    <label class="option">
+                      <input
+                        type="radio"
+                        name="complexity"
+                        value="O(n^2)"
+                        data-correct="true"
+                      />
+                      <span class="option-text"
+                        >O(n²) - Kvadratik murakkablik</span
+                      >
+                    </label>
+                    <label class="option">
+                      <input type="radio" name="complexity" value="O(log n)" />
+                      <span class="option-text"
+                        >O(log n) - Logarifmik murakkablik</span
+                      >
+                    </label>
+                    <label class="option">
+                      <input type="radio" name="complexity" value="O(1)" />
+                      <span class="option-text">O(1) - Doimiy murakkablik</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="ex-controls">
+                  <button id="complexity-check" class="btn primary">
+                    <i class="fas fa-check-circle"></i> Tekshirish
+                  </button>
+                  <button id="complexity-explanation" class="btn ghost small">
+                    <i class="fas fa-info-circle"></i> Tushuntirish
+                  </button>
+                </div>
+                <div
+                  id="complexity-result"
+                  class="ex-result"
+                  aria-live="polite"
+                ></div>
+                <div class="explanation-box hidden" id="explanation-box">
+                  <p>
+                    <strong>Tushuntirish:</strong> Bu kodda ikkita ichma-ich for
+                    sikl mavjud. Har bir sikl n marta ishlaydi, natijada jami
+                    n×n = n² marta console.log chaqiriladi. Shuning uchun
+                    murakkablik O(n²) ga teng.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="exercise-navigation">
+            <button class="btn ghost prev-exercise">
+              <i class="fas fa-arrow-left"></i> Oldingi
+            </button>
+            <div class="exercise-indicators" aria-hidden="true">
+              <span class="indicator active"></span>
+              <span class="indicator"></span>
+              <span class="indicator"></span>
+            </div>
+            <button class="btn ghost next-exercise">
+              Keyingi <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAMES -->
+      <section id="games" class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <h2>O'yinlar</h2>
+            <p class="lead">
+              Interaktiv o'yinlar — tartiblash, ikkilik konvertor, labirint va
+              debugging.
+            </p>
+          </div>
+
+          <div class="games-grid">
+            <!-- Sorting visualizer -->
+            <div class="game card" id="game-sort">
+              <div class="game-header">
+                <h4>
+                  <i class="fas fa-sort-amount-down"></i> Tartiblash
+                  vizualizatori
+                </h4>
+                <div class="game-time" id="sort-time">Vaqt: 0s</div>
+              </div>
+              <div class="sort-controls">
+                <div class="control-group">
+                  <label>Massiv o'lchami:</label>
+                  <input
+                    id="array-size"
+                    type="range"
+                    min="5"
+                    max="30"
+                    value="15"
+                  />
+                  <span id="size-value">15</span>
+                </div>
+                <div class="control-group">
+                  <label>Tezlik:</label>
+                  <input
+                    id="speed"
+                    type="range"
+                    min="10"
+                    max="500"
+                    value="150"
+                  />
+                  <span id="speed-value">Orta</span>
+                </div>
+                <div class="button-group">
+                  <button id="gen" class="btn">
+                    <i class="fas fa-redo"></i> Yangi massiv
+                  </button>
+                  <button
+                    id="run-bubble"
+                    class="btn algorithm-btn"
+                    data-algo="bubble"
+                  >
+                    <i class="fas fa-sort-amount-down-alt"></i> Bubble Sort
+                  </button>
+                  <button
+                    id="run-selection"
+                    class="btn algorithm-btn"
+                    data-algo="selection"
+                  >
+                    <i class="fas fa-sort-amount-up"></i> Selection Sort
+                  </button>
+                  <button
+                    id="run-insertion"
+                    class="btn algorithm-btn"
+                    data-algo="insertion"
+                  >
+                    <i class="fas fa-sort-numeric-down"></i> Insertion Sort
+                  </button>
+                </div>
+              </div>
+              <div id="bars" class="array-bars" aria-live="polite"></div>
+              <div class="sort-info">
+                <div class="sort-stats">
+                  <span
+                    ><i class="fas fa-exchange-alt"></i> Almashtirishlar:
+                    <span id="swaps-count">0</span></span
+                  >
+                  <span
+                    ><i class="fas fa-code-compare"></i> Taqqoslashlar:
+                    <span id="comparisons-count">0</span></span
+                  >
+                </div>
+                <div
+                  id="sort-status"
+                  class="game-status"
+                  aria-live="polite"
+                ></div>
+              </div>
+            </div>
+
+            <!-- Binary -->
+            <div class="game card" id="game-binary">
+              <div class="game-header">
+                <h4>
+                  <i class="fas fa-digital-tachograph"></i> Binary Builder
+                </h4>
+                <div class="game-score">
+                  Ball: <span id="binary-score">0</span>
+                </div>
+              </div>
+              <p class="muted">
+                Bitlarni bosib ikkilik son tuzing yoki o'nlikni konvert qiling.
+              </p>
+              <div class="binary-panel">
+                <div class="bit-instruction">
+                  <p>
+                    <i class="fas fa-mouse-pointer"></i> Bitlarni bosib
+                    o'zgartiring. Har bir bit 2 ning darajasini ifodalaydi.
+                  </p>
+                </div>
+                <div
+                  id="bits"
+                  class="bits-row"
+                  role="group"
+                  aria-label="bitlar"
+                ></div>
+                <div class="binary-conversion">
+                  <div class="conversion-group">
+                    <label for="dec">O'nlik son:</label>
+                    <input
+                      id="dec"
+                      type="number"
+                      min="0"
+                      max="255"
+                      value="13"
+                    />
+                    <button id="to-bin" class="btn primary">
+                      <i class="fas fa-exchange-alt"></i> Aylantirish
+                    </button>
+                  </div>
+                  <div class="conversion-group">
+                    <label>Ikkilik natija:</label>
+                    <div class="result-display" id="bin-result">00001101</div>
+                    <button id="copy-binary" class="btn small">
+                      <i class="far fa-copy"></i> Nusxa olish
+                    </button>
+                  </div>
+                </div>
+                <div class="binary-practice">
+                  <h5>
+                    <i class="fas fa-brain"></i> Amaliyot: Quyidagi sonni
+                    ikkilik sanoq sistemasiga o'tkazing:
+                  </h5>
+                  <p class="practice-number" id="practice-number">42</p>
+                  <div
+                    class="practice-bits"
+                    id="practice-bits"
+                    aria-label="amaliy bitlar"
+                  ></div>
+                  <button id="check-practice" class="btn primary small">
+                    Tekshirish
+                  </button>
+                  <div
+                    id="practice-result"
+                    class="practice-result"
+                    aria-live="polite"
+                  ></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Maze (simple generator + solver) -->
+            <div class="game card" id="game-maze">
+              <div class="game-header">
+                <h4>
+                  <i class="fas fa-chess-board"></i> Labirint (DFS generator +
+                  BFS yo'l)
+                </h4>
+                <div class="game-steps">
+                  Qadamlar: <span id="maze-steps">0</span>
+                </div>
+              </div>
+              <div class="maze-controls">
+                <div class="control-group">
+                  <label>O'lcham:</label>
+                  <select id="maze-size">
+                    <option value="7">7x7</option>
+                    <option value="9">9x9</option>
+                    <option value="11" selected>11x11</option>
+                    <option value="15">15x15</option>
+                  </select>
+                </div>
+                <div class="button-group">
+                  <button id="gen-maze" class="btn">
+                    <i class="fas fa-sync-alt"></i> Yangi labirint
+                  </button>
+                  <button id="solve-maze" class="btn primary">
+                    <i class="fas fa-route"></i> Yo'lni top
+                  </button>
+                  <button id="reset-maze" class="btn ghost">
+                    <i class="fas fa-undo"></i> Tozalash
+                  </button>
+                </div>
+              </div>
+              <div class="maze-container">
+                <div
+                  id="maze"
+                  class="maze"
+                  role="grid"
+                  aria-label="labirint"
+                ></div>
+                <div class="maze-legend">
+                  <div class="legend-item">
+                    <div class="legend-color start"></div>
+                    <span>Boshlang'ich nuqta</span>
+                  </div>
+                  <div class="legend-item">
+                    <div class="legend-color end"></div>
+                    <span>Yakuniy nuqta</span>
+                  </div>
+                  <div class="legend-item">
+                    <div class="legend-color path"></div>
+                    <span>Topilgan yo'l</span>
+                  </div>
+                </div>
+              </div>
+              <div id="maze-msg" class="game-status" aria-live="polite"></div>
+            </div>
+
+            <!-- Debugging mini -->
+            <div class="game card" id="game-debug">
+              <div class="game-header">
+                <h4><i class="fas fa-bug"></i> Debugging Challenge</h4>
+                <div class="game-level">
+                  Daraja: <span id="debug-level">1</span>
+                </div>
+              </div>
+              <div class="debug-exercise">
+                <p class="muted">
+                  Quyidagi kodda xatolarni toping va to'g'ri javobni tanlang:
+                </p>
+                <pre
+                  class="code-snippet"
+                ><code>// Funktsiya massivdagi maksimumni topadi
+function maxArr(a) {
+  let m = 0;
+  for (let i = 0; i <= a.length; i++) {
+    if (a[i] > m) {
+      m = a[i];
+    }
+  }
+  return m;
+}</code></pre>
+                <div class="debug-options">
+                  <p>Qaysi xato mavjud? (bir nechtasini tanlash mumkin)</p>
+                  <div class="options-grid">
+                    <label class="option">
+                      <input type="checkbox" name="debug" value="index" />
+                      <span class="option-text"
+                        >For shartida: <code>i <= a.length</code> - bu massiv
+                        chegarasidan chiqib ketishga olib keladi</span
+                      >
+                    </label>
+                    <label class="option">
+                      <input type="checkbox" name="debug" value="init" />
+                      <span class="option-text"
+                        >Boshlang'ich qiymat: <code>m = 0</code> - agar massivda
+                        manfiy sonlar bo'lsa, natija noto'g'ri bo'ladi</span
+                      >
+                    </label>
+                    <label class="option">
+                      <input type="checkbox" name="debug" value="cond" />
+                      <span class="option-text"
+                        >Taqqoslash sharti: <code>a[i] > m</code> - agar
+                        massivda 0 dan kichik sonlar bo'lsa, muammo
+                        bo'ladi</span
+                      >
+                    </label>
+                    <label class="option">
+                      <input type="checkbox" name="debug" value="return" />
+                      <span class="option-text"
+                        >Return qiymati: bo'sh massiv uchun 0 qaytaradi, bu
+                        to'g'ri emas</span
+                      >
+                    </label>
+                  </div>
+                </div>
+                <div class="ex-controls">
+                  <button id="debug-check" class="btn primary">
+                    <i class="fas fa-check-circle"></i> Tekshirish
+                  </button>
+                  <button id="debug-solution" class="btn ghost small">
+                    <i class="fas fa-code"></i> To'g'ri yechim
+                  </button>
+                  <button id="next-debug" class="btn outline">
+                    <i class="fas fa-forward"></i> Keyingi
+                  </button>
+                </div>
+                <div id="debug-res" class="ex-result" aria-live="polite"></div>
+                <div class="solution-box hidden" id="solution-box">
+                  <p><strong>To'g'ri yechim:</strong></p>
+                  <pre class="code-snippet"><code>function maxArr(a) {
+  if (a.length === 0) return null; // Bo'sh massiv uchun
+  let m = a[0]; // Birinchi elementni boshlang'ich qiymat sifatida olish
+  for (let i = 1; i < a.length; i++) {
+    if (a[i] > m) {
+      m = a[i];
+    }
+  }
+  return m;
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEADERBOARD -->
+      <section id="leaderboard" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Leaderboard</h2>
+            <p class="lead">
+              Eng faol foydalanuvchilar (mahalliy saqlashga asoslangan demo).
+            </p>
+          </div>
+          <div class="leaderboard card">
+            <div class="leaderboard-header">
+              <h3><i class="fas fa-trophy"></i> Eng yaxshi natijalar</h3>
+              <div class="leaderboard-filters">
+                <button class="filter-btn active" data-filter="all">
+                  Barchasi
+                </button>
+                <button class="filter-btn" data-filter="today">Bugun</button>
+                <button class="filter-btn" data-filter="week">Bu hafta</button>
+              </div>
+            </div>
+            <div class="table-container">
+              <table class="leaderboard-table">
+                <thead>
+                  <tr>
+                    <th>O'rin</th>
+                    <th>Ism</th>
+                    <th>Ball</th>
+                    <th>Mashqlar</th>
+                    <th>Daraja</th>
+                    <th>Sana</th>
+                  </tr>
+                </thead>
+                <tbody id="leaders">
+                  <!-- Leaderboard data will be inserted here by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+            <div class="leader-actions">
+              <div class="add-score">
+                <h4>
+                  <i class="fas fa-plus-circle"></i> O'z natijangizni qo'shing
+                </h4>
+                <div class="score-form">
+                  <input
+                    id="player-name"
+                    placeholder="Ismingiz"
+                    class="small"
+                    aria-label="Ism"
+                  />
+                  <input
+                    id="player-score"
+                    type="number"
+                    placeholder="Ball (0-1000)"
+                    min="0"
+                    max="1000"
+                    class="small"
+                    aria-label="Ball"
+                  />
+                  <button id="submit-score" class="btn primary">
+                    Natija qo'shish
+                  </button>
+                </div>
+              </div>
+              <div class="leaderboard-actions">
+                <button id="clear-leaders" class="btn ghost small">
+                  <i class="fas fa-trash-alt"></i> Tozalash
+                </button>
+                <button id="export-leaders" class="btn outline small">
+                  <i class="fas fa-download"></i> Eksport
+                </button>
+                <button
+                  id="import-leaders"
+                  class="btn outline small"
+                  id="import-leaders"
+                >
+                  <i class="fas fa-upload"></i> Import
+                </button>
+                <input
+                  type="file"
+                  id="leaders-file"
+                  accept="application/json"
+                  class="hidden"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESOURCES -->
+      <section id="resources" class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <h2>Resurslar</h2>
+            <p class="lead">
+              Algoritmik tafakkurni rivojlantirish uchun foydali materiallar.
+            </p>
+          </div>
+          <div class="resources-grid">
+            <div class="resource-card card">
+              <div class="resource-icon">
+                <i class="fas fa-project-diagram"></i>
+              </div>
+              <h3>Flowchart asoslari</h3>
+              <p>Algoritmlarni vizual tasvirlashning to'liq qo'llanmasi.</p>
+              <a href="resurslar.html" class="btn small outline"
+                ><i class="fas fa-external-link-alt"></i> O'tish</a
+              >
+            </div>
+            <div class="resource-card card">
+              <div class="resource-icon">
+                <i class="fas fa-book"></i>
+              </div>
+              <h3>Algoritmlar darsligi</h3>
+              <p>
+                Algoritmlar va ma'lumot tuzilmalari haqida to'liq qo'llanma.
+              </p>
+              <a href="resurslar.html" class="btn small outline"
+                ><i class="fas fa-external-link-alt"></i> O'tish</a
+              >
+            </div>
+            <div class="resource-card card">
+              <div class="resource-icon">
+                <i class="fas fa-laptop-code"></i>
+              </div>
+              <h3>Interaktiv kurslar</h3>
+              <p>
+                Khan Academy, Code.org, FreeCodeCamp platformalaridagi kurslar.
+              </p>
+              <a href="resurslar.html" class="btn small outline"
+                ><i class="fas fa-external-link-alt"></i> O'tish</a
+              >
+            </div>
+            <div class="resource-card card">
+              <div class="resource-icon">
+                <i class="fas fa-video"></i>
+              </div>
+              <h3>Video darslar</h3>
+              <p>Algoritmlarni tushuntiruvchi animatsion video darslar.</p>
+              <a href="resurslar.html" class="btn small outline"
+                ><i class="fas fa-external-link-alt"></i> O'tish</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Kontakt</h2>
+            <p class="lead">Savollar yoki takliflar? Bizga yozing.</p>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-info card">
+              <h3>
+                <i class="fas fa-info-circle"></i> Bog'lanish ma'lumotlari
+              </h3>
+              <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                  <h4>Email</h4>
+                  <p>anvarbek@example.uz</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <div>
+                  <h4>Telefon</h4>
+                  <p>+998 90 123 45 67</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                  <h4>Manzil</h4>
+                  <p>Termiz sh., Universitet ko'chasi, 34</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-clock"></i>
+                <div>
+                  <h4>Ish vaqti</h4>
+                  <p>Dushanba - Juma: 9:00 - 18:00</p>
+                </div>
+              </div>
+            </div>
+            <form id="contact-form" class="contact-card card" novalidate>
+              <h3><i class="fas fa-paper-plane"></i> Xabar yuborish</h3>
+              <div class="form-group">
+                <label for="contact-name"
+                  >Ism <span class="required">*</span></label
+                >
+                <input id="contact-name" type="text" required />
+              </div>
+              <div class="form-group">
+                <label for="contact-email"
+                  >Email <span class="required">*</span></label
+                >
+                <input id="contact-email" type="email" required />
+              </div>
+              <div class="form-group">
+                <label for="contact-subject">Mavzu</label>
+                <select id="contact-subject">
+                  <option value="">Tanlang</option>
+                  <option value="suggestion">Taklif</option>
+                  <option value="question">Savol</option>
+                  <option value="bug">Xatolik haqida</option>
+                  <option value="other">Boshqa</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="contact-msg"
+                  >Xabar <span class="required">*</span></label
+                >
+                <textarea id="contact-msg" rows="5" required></textarea>
+              </div>
+              <div class="form-row">
+                <button type="submit" class="btn primary">
+                  <i class="fas fa-paper-plane"></i> Yuborish
+                </button>
+                <button type="reset" class="btn ghost">
+                  <i class="fas fa-undo"></i> Tozalash
+                </button>
+              </div>
+              <div
+                id="contact-result"
+                class="form-result"
+                aria-live="polite"
+              ></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <a class="brand" href="#home"
+              >Algoritmika<span class="brand-accent">+</span></a
+            >
+            <p class="footer-description">
+              INFORMATIKA FANIDA ALGORITMIK TAFAKKURNI RIVOJLANTIRISH METODLARI
+            </p>
+            <div class="social-links" aria-hidden="false">
+              <a href="#" aria-label="Telegram"
+                ><i class="fab fa-telegram"></i
+              ></a>
+              <a href="#" aria-label="Facebook"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a href="#" aria-label="Instagram"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" aria-label="YouTube"
+                ><i class="fab fa-youtube"></i
+              ></a>
+            </div>
+          </div>
+          <div class="footer-links">
+            <div class="footer-column">
+              <h4>Sayt xaritasi</h4>
+              <a href="#home">Bosh sahifa</a>
+              <a href="#methods">Metodlar</a>
+              <a href="#lessons">Darslar</a>
+              <a href="#exercises">Mashqlar</a>
+            </div>
+            <div class="footer-column">
+              <h4>Resurslar</h4>
+              <a href="#games">O'yinlar</a>
+              <a href="#leaderboard">Leaderboard</a>
+              <a href="#resources">Resurslar</a>
+              <a href="#contact">Kontakt</a>
+            </div>
+            <div class="footer-column">
+              <h4>Yordam</h4>
+              <a href="#">F.A.Q.</a>
+              <a href="#">Qo'llanma</a>
+              <a href="#">Maxfiylik siyosati</a>
+              <a href="#">Foydalanish shartlari</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 Algoritmika+. Barcha huquqlar himoyalangan.</p>
+          <p class="footer-version">
+            Versiya 2.0 | <span id="current-date"></span>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button id="back-to-top" class="back-to-top" aria-label="Yuqoriga qaytish">
+      <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Lesson details modal -->
+    <div
+      id="lesson-modal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lesson-modal-title"
+    >
+      <div class="modal-inner">
+        <button class="modal-close" aria-label="Yopish">&times;</button>
+        <h3 id="lesson-modal-title">Dars tafsiloti</h3>
+        <div id="lesson-modal-body"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dekonstruktsiya - Algoritmik Tafakkur</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Asosiy CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        .back-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        /* Main content */
+        .content-section {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (max-width: 992px) {
+            .content-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .main-content {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        h3 {
+            color: var(--dark);
+            margin: 1.5rem 0 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .step-list {
+            list-style-type: none;
+            margin: 1.5rem 0;
+        }
+
+        .step-list li {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background-color: var(--light);
+            border-left: 4px solid var(--primary);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .step-list li i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        /* Example cards */
+        .examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .example-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .example-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .example-card h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .example-card h4 i {
+            color: var(--secondary);
+        }
+
+        /* Interactive section */
+        .interactive-section {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin: 3rem 0;
+        }
+
+        .task-input {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .task-input input {
+            flex: 1;
+            min-width: 250px;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius);
+            font-size: 1rem;
+        }
+
+        .task-input input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #0891b2;
+        }
+
+        /* Steps visualization */
+        .steps-visualization {
+            background-color: var(--light);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            min-height: 200px;
+        }
+
+        .steps-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+
+        .step-box {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--light-gray);
+            min-width: 150px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .step-box:hover {
+            transform: scale(1.05);
+            border-color: var(--primary);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            background-color: var(--primary);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Practice section */
+        .practice-section {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin: 3rem 0;
+        }
+
+        .practice-tasks {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .practice-task {
+            background-color: var(--light);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .practice-task:hover {
+            border-color: var(--primary);
+            background-color: white;
+        }
+
+        .practice-task.active {
+            border-color: var(--primary);
+            background-color: rgba(79, 70, 229, 0.05);
+        }
+
+        .practice-task h4 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .deconstruct-btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            cursor: pointer;
+            margin-top: 1rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .deconstruct-btn:hover {
+            background-color: #0891b2;
+        }
+
+        /* Results section */
+        .results-section {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .results-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-steps {
+            margin-top: 1.5rem;
+        }
+
+        /* Tips section */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .tip-card {
+            background-color: var(--light);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            border-top: 4px solid var(--warning);
+        }
+
+        .tip-card h4 {
+            color: var(--dark);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tip-card h4 i {
+            color: var(--warning);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Utility classes */
+        .highlight {
+            background-color: rgba(79, 70, 229, 0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .muted {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-3 {
+            margin-top: 3rem;
+        }
+
+        .mb-3 {
+            margin-bottom: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Algoritmika+</span>
+                </a>
+                <button class="back-btn" id="backBtn">
+                    <i class="fas fa-arrow-left"></i>
+                    Asosiy sahifa
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Dekonstruktsiya</h1>
+            <p>Katta va murakkab vazifalarni kichikroq, boshqarish oson bo'lgan qismlarga bo'lish san'ati. Algoritmik tafakkurni rivojlantirishning asosiy usuli.</p>
+            <div class="task-input">
+                <input type="text" id="taskInput" placeholder="O'zingizning vazifangizni kiriting (masalan: 'Taom tayyorlash')">
+                <button class="btn" id="deconstructBtn">
+                    <i class="fas fa-cut"></i>
+                    Dekonstruksiya qilish
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="content-section">
+            <!-- Left Column - Main Content -->
+            <div class="main-content">
+                <h2><i class="fas fa-cogs"></i> Dekonstruktsiya nima?</h2>
+                <p>Dekonstruktsiya - bu murakkab muammo yoki vazifani kichikroq, boshqarish oson bo'lgan qismlarga ajratish jarayoni. U algoritmik fikrlashning asosiy tamoyillaridan biri bo'lib, dasturlashda va kundalik hayotda qo'llaniladi.</p>
+                
+                <h3>Dekonstruktsiya qadamlar:</h3>
+                <ul class="step-list">
+                    <li>
+                        <i class="fas fa-search"></i>
+                        <div>
+                            <strong>1. Muammoni tushunish</strong>
+                            <p class="muted">Muammoni to'liq o'rganing va qanday natija kerakligini aniqlang.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-sitemap"></i>
+                        <div>
+                            <strong>2. Asosiy qismlarga ajratish</strong>
+                            <p class="muted">Muammoni asosiy tarkibiy qismlarga bo'ling. Har bir qism mustaqil ishlashga qodir bo'lsin.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-code-branch"></i>
+                        <div>
+                            <strong>3. Har bir qismni yana bo'lish</strong>
+                            <p class="muted">Har bir asosiy qismni yanada kichikroq vazifalarga ajrating.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-tasks"></i>
+                        <div>
+                            <strong>4. Vazifalarni tartiblash</strong>
+                            <p class="muted">Kichik vazifalarni bajarish tartibini aniqlang. Qaysi vazifa avval, qaysi keyin bajarilishi kerak?</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>5. Har bir qismni hal qilish</strong>
+                            <p class="muted">Har bir kichik vazifani alohida hal qiling va natijalarni birlashtiring.</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- Examples -->
+                <h3 class="mt-3">Hayotiy misollar:</h3>
+                <div class="examples">
+                    <div class="example-card">
+                        <h4><i class="fas fa-utensils"></i> Taom tayyorlash</h4>
+                        <p>Murakkab taomni tayyorlashni ingredientlar tayyorlash, pishirish, bezash kabi kichik qismlarga bo'lish mumkin.</p>
+                    </div>
+                    <div class="example-card">
+                        <h4><i class="fas fa-laptop-code"></i> Dastur yaratish</h4>
+                        <p>Dasturni interfeys, ma'lumotlar bazasi, mantiqiy qism kabi modullarga bo'lib, har birini alohida ishlab chiqish.</p>
+                    </div>
+                    <div class="example-card">
+                        <h4><i class="fas fa-graduation-cap"></i> Loyiha bajarish</h4>
+                        <p>Katta loyihani tadqiqot, rejalashtirish, amalga oshirish, test qilish bosqichlariga bo'lish.</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Practice -->
+                <div class="practice-section">
+                    <h3><i class="fas fa-hands-helping"></i> Amaliy mashqlar</h3>
+                    <p>Quyidagi vazifalarni dekonstruksiya qilishga harakat qiling:</p>
+                    
+                    <div class="practice-tasks">
+                        <div class="practice-task" data-task="Uy vazifasini bajarish">
+                            <h4>Uy vazifasini bajarish</h4>
+                            <p>Maktab uy vazifasini bajarish jarayoni</p>
+                            <button class="deconstruct-btn">Dekonstruksiya qilish</button>
+                        </div>
+                        <div class="practice-task" data-task="Sayt yaratish">
+                            <h4>Sayt yaratish</h4>
+                            <p>Oddiy veb-sayt yaratish loyihasi</p>
+                            <button class="deconstruct-btn">Dekonstruksiya qilish</button>
+                        </div>
+                        <div class="practice-task" data-task="Do'konni boshqarish">
+                            <h4>Do'konni boshqarish</h4>
+                            <p>Kichik do'konni boshqarish jarayoni</p>
+                            <button class="deconstruct-btn">Dekonstruksiya qilish</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="results-section" id="resultsSection">
+                    <h3><i class="fas fa-list-ol"></i> Dekonstruksiya natijalari</h3>
+                    <p id="taskTitle">Vazifa: <span class="highlight" id="selectedTask">Uy vazifasini bajarish</span></p>
+                    
+                    <div class="result-steps" id="resultSteps">
+                        <!-- Steps will be dynamically added here -->
+                    </div>
+                    
+                    <button class="btn btn-secondary" id="resetBtn">
+                        <i class="fas fa-redo"></i>
+                        Yangi vazifa
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column - Sidebar -->
+            <div class="sidebar">
+                <h2><i class="fas fa-lightbulb"></i> Foydali maslahatlar</h2>
+                
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h4><i class="fas fa-chess-board"></i> Bo'limlar soni</h4>
+                        <p>Har bir qism o'rtacha 2-7 kichik qismdan iborat bo'lsin. Juda ko'p bo'lsa, murakkablashtiradi.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4><i class="fas fa-sort-amount-down"></i> Tartiblash</h4>
+                        <p>Vazifalarni bajarish tartibi muhim. Qaysi qadam birinchi kelishini aniqlang.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4><i class="fas fa-check-double"></i> Mustaqillik</h4>
+                        <p>Har bir kichik vazifa mustaqil bajarilishi mumkin bo'lsin. Bir-biriga bog'liq bo'lmasin.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4><i class="fas fa-tachometer-alt"></i> Nazorat</h4>
+                        <p>Har bir qismni yakunlanganda, natijani tekshiring. Bu butun vazifa sifatini oshiradi.</p>
+                    </div>
+                </div>
+
+                <div class="interactive-section mt-3">
+                    <h3><i class="fas fa-gamepad"></i> O'yin: Bo'limlarni top</h3>
+                    <p>Quyidagi vazifani to'g'ri bo'limlarga ajrating:</p>
+                    
+                    <div class="steps-visualization">
+                        <p><strong>Vazifa:</strong> "Kompyuter o'yini yaratish"</p>
+                        <p>Quyidagi bo'limlarni to'g'ri tartibda joylashtiring:</p>
+                        
+                        <div class="steps-container" id="gameSteps">
+                            <!-- Game steps will be added dynamically -->
+                        </div>
+                        
+                        <button class="btn mt-3" id="checkGameBtn">
+                            <i class="fas fa-check"></i>
+                            Tekshirish
+                        </button>
+                        <div id="gameResult" class="mt-3"></div>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <h3><i class="fas fa-chart-line"></i> Afzalliklari</h3>
+                    <ul class="step-list">
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <div>
+                                <strong>Murakkablikni kamaytiradi</strong>
+                                <p class="muted">Katta muammo kichik qismlarga bo'linganida, hal qilish osonlashadi.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <strong>Jamoa ishini osonlashtiradi</strong>
+                                <p class="muted">Har bir a'zoga mustaqil qism berish mumkin.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-bug"></i>
+                            <div>
+                                <strong>Xatolarni topishni osonlashtiradi</strong>
+                                <p class="muted">Muammo qaysi qismda ekanligini aniqlash oson.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h3>Algoritmik Tafakkurni Rivojlantirish</h3>
+                <p>Dekonstruktsiya - muvaffaqiyatli dasturchi va muhandis bo'lishning kaliti.</p>
+                
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-home"></i> Asosiy sahifa</a>
+                    <a href="#"><i class="fas fa-book"></i> Darslar</a>
+                    <a href="#"><i class="fas fa-gamepad"></i> O'yinlar</a>
+                    <a href="#"><i class="fas fa-question-circle"></i> Yordam</a>
+                </div>
+                
+                <p class="copyright">© 2025 Algoritmika+. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dekonstruksiya misollari bazasi
+        const deconstructionExamples = {
+            "Uy vazifasini bajarish": [
+                "Mavzuni o'rganish",
+                "Kerakli materiallarni yig'ish",
+                "Vazifani o'qish va tushunish",
+                "Yechimni ishlab chiqish",
+                "Javobni yozish",
+                "Tekshirish va tuzatish"
+            ],
+            "Sayt yaratish": [
+                "Loyiha maqsadini aniqlash",
+                "Dizaynni loyihalash",
+                "HTML asosiy strukturasini yaratish",
+                "CSS bilan bezash",
+                "JavaScript funksionalligini qo'shish",
+                "Test qilish va xatolarni tuzatish",
+                "Serverga joylashtirish"
+            ],
+            "Do'konni boshqarish": [
+                "Mahsulotlar inventarisini boshqarish",
+                "Xaridlar va sotuvlarni kuzatish",
+                "Xodimlar jadvalini tuzish",
+                "Mijozlarga xizmat ko'rsatish",
+                "Moliyaviy hisobotlar tayyorlash",
+                "Do'kon tozaligini saqlash"
+            ],
+            "Taom tayyorlash": [
+                "Retseptni tanlash",
+                "Ingredientlarni xarid qilish",
+                "Ingredientlarni tayyorlash (tozalash, to'g'ralash)",
+                "Oshxonani tayyorlash",
+                "Pishirish jarayoni",
+                "Taomni bezash",
+                "Xizmat qilish"
+            ],
+            "Kompyuter o'yini yaratish": [
+                "G'oyani ishlab chiqish",
+                "Dizayn va personajlar yaratish",
+                "O'yin mexanikalarini dasturlash",
+                "Sahna va muhitni yaratish",
+                "Tovush va effektlar qo'shish",
+                "Test qilish va xatolarni tuzatish",
+                "Nashr qilish va tarqatish"
+            ]
+        };
+
+        // DOM elementlari
+        const taskInput = document.getElementById('taskInput');
+        const deconstructBtn = document.getElementById('deconstructBtn');
+        const practiceTasks = document.querySelectorAll('.practice-task');
+        const resultsSection = document.getElementById('resultsSection');
+        const taskTitle = document.getElementById('selectedTask');
+        const resultSteps = document.getElementById('resultSteps');
+        const resetBtn = document.getElementById('resetBtn');
+        const gameStepsContainer = document.getElementById('gameSteps');
+        const checkGameBtn = document.getElementById('checkGameBtn');
+        const gameResult = document.getElementById('gameResult');
+        const backBtn = document.getElementById('backBtn');
+
+        // Bo'limlar o'yini uchun tartib
+        const gameCorrectOrder = [
+            "G'oyani ishlab chiqish",
+            "Dizayn va personajlar yaratish", 
+            "O'yin mexanikalarini dasturlash",
+            "Sahna va muhitni yaratish",
+            "Tovush va effektlar qo'shish",
+            "Test qilish va xatolarni tuzatish",
+            "Nashr qilish va tarqatish"
+        ];
+
+        // Sahifa yuklanganda
+        document.addEventListener('DOMContentLoaded', function() {
+            // O'yin bo'limlarini yaratish
+            createGameSteps();
+            
+            // Asosiy sahifaga qaytish
+            backBtn.addEventListener('click', function() {
+                window.location.href = 'index.html';
+            });
+            
+            // Dekonstruksiya tugmasi
+            deconstructBtn.addEventListener('click', deconstructTask);
+            
+            // Enter tugmasi bilan ham ishlash
+            taskInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    deconstructTask();
+                }
+            });
+            
+            // Amaliy mashqlar
+            practiceTasks.forEach(task => {
+                const btn = task.querySelector('.deconstruct-btn');
+                btn.addEventListener('click', function() {
+                    const taskText = task.getAttribute('data-task');
+                    showDeconstruction(taskText);
+                    
+                    // Active classni o'zgartirish
+                    practiceTasks.forEach(t => t.classList.remove('active'));
+                    task.classList.add('active');
+                });
+            });
+            
+            // Reset tugmasi
+            resetBtn.addEventListener('click', function() {
+                resultsSection.classList.remove('active');
+                taskInput.value = '';
+                practiceTasks.forEach(t => t.classList.remove('active'));
+            });
+            
+            // O'yin tekshirish
+            checkGameBtn.addEventListener('click', checkGameOrder);
+        });
+
+        // Vazifani dekonstruksiya qilish funksiyasi
+        function deconstructTask() {
+            const task = taskInput.value.trim();
+            
+            if (!task) {
+                alert('Iltimos, vazifani kiriting!');
+                taskInput.focus();
+                return;
+            }
+            
+            // Agar mavjud misollarda bo'lsa, uni ko'rsat
+            if (deconstructionExamples[task]) {
+                showDeconstruction(task);
+                return;
+            }
+            
+            // Yangi vazifa uchun avtomatik generatsiya
+            const steps = generateDeconstructionSteps(task);
+            showCustomDeconstruction(task, steps);
+        }
+
+        // Dekonstruksiya natijalarini ko'rsatish
+        function showDeconstruction(taskName) {
+            const steps = deconstructionExamples[taskName];
+            
+            if (!steps) {
+                showCustomDeconstruction(taskName, [
+                    `${taskName}ni tushunish`,
+                    `${taskName} uchun resurslarni aniqlash`,
+                    `${taskName}ni asosiy bosqichlarga bo'lish`,
+                    "Har bir bosqichni bajarish",
+                    "Natijalarni birlashtirish",
+                    "Yakuniy tekshirish"
+                ]);
+                return;
+            }
+            
+            taskTitle.textContent = taskName;
+            displaySteps(steps);
+            resultsSection.classList.add('active');
+            
+            // Scroll qilish
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Maxsus vazifa uchun qadamlar yaratish
+        function showCustomDeconstruction(taskName, steps) {
+            taskTitle.textContent = taskName;
+            displaySteps(steps);
+            resultsSection.classList.add('active');
+            
+            // Scroll qilish
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Qadamlar ro'yxatini ko'rsatish
+        function displaySteps(steps) {
+            resultSteps.innerHTML = '';
+            
+            steps.forEach((step, index) => {
+                const stepElement = document.createElement('div');
+                stepElement.className = 'step-box';
+                stepElement.innerHTML = `
+                    <div class="step-number">${index + 1}</div>
+                    <p>${step}</p>
+                `;
+                resultSteps.appendChild(stepElement);
+            });
+        }
+
+        // Avtomatik qadamlar generatsiyasi
+        function generateDeconstructionSteps(task) {
+            const steps = [
+                `"${task}" vazifasini to'liq tushunish`,
+                "Kerakli resurslar va vositalarni aniqlash",
+                "Asosiy bosqichlarni belgilash",
+                "Har bir bosqichni batafsil rejalashtirish",
+                "Bajarish tartibini aniqlash",
+                "Har bir bosqichni amalga oshirish",
+                "Bosqichlarni birlashtirish",
+                "Yakuniy natijani tekshirish"
+            ];
+            
+            return steps;
+        }
+
+        // O'yin qadamlarini yaratish
+        function createGameSteps() {
+            gameStepsContainer.innerHTML = '';
+            
+            // Qadamlarni aralashtirish
+            const shuffledSteps = [...gameCorrectOrder];
+            shuffleArray(shuffledSteps);
+            
+            shuffledSteps.forEach((step, index) => {
+                const stepElement = document.createElement('div');
+                stepElement.className = 'step-box';
+                stepElement.setAttribute('draggable', 'true');
+                stepElement.setAttribute('data-index', index);
+                stepElement.innerHTML = `
+                    <div class="step-number">${index + 1}</div>
+                    <p>${step}</p>
+                `;
+                gameStepsContainer.appendChild(stepElement);
+            });
+            
+            // Drag and drop funksionalligini qo'shish
+            setupDragAndDrop();
+        }
+
+        // Massivni aralashtirish
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Drag and drop funksionalligi
+        function setupDragAndDrop() {
+            const steps = document.querySelectorAll('#gameSteps .step-box');
+            let draggedItem = null;
+            
+            steps.forEach(step => {
+                step.addEventListener('dragstart', function() {
+                    draggedItem = this;
+                    setTimeout(() => this.classList.add('dragging'), 0);
+                });
+                
+                step.addEventListener('dragend', function() {
+                    setTimeout(() => this.classList.remove('dragging'), 0);
+                    draggedItem = null;
+                });
+            });
+            
+            gameStepsContainer.addEventListener('dragover', function(e) {
+                e.preventDefault();
+            });
+            
+            gameStepsContainer.addEventListener('drop', function(e) {
+                e.preventDefault();
+                if (!draggedItem) return;
+                
+                // Qaysi elementdan keyin joylashtirishni aniqlash
+                const afterElement = getDragAfterElement(this, e.clientY);
+                
+                if (afterElement) {
+                    gameStepsContainer.insertBefore(draggedItem, afterElement);
+                } else {
+                    gameStepsContainer.appendChild(draggedItem);
+                }
+                
+                // Qadam raqamlarini yangilash
+                updateStepNumbers();
+            });
+        }
+
+        // Drag qilishdan keyin qaysi elementdan keyin joylashishini aniqlash
+        function getDragAfterElement(container, y) {
+            const draggableElements = [...container.querySelectorAll('.step-box:not(.dragging)')];
+            
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+                
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+
+        // Qadam raqamlarini yangilash
+        function updateStepNumbers() {
+            const steps = document.querySelectorAll('#gameSteps .step-box');
+            steps.forEach((step, index) => {
+                const numberDiv = step.querySelector('.step-number');
+                numberDiv.textContent = index + 1;
+            });
+        }
+
+        // O'yin tartibini tekshirish
+        function checkGameOrder() {
+            const currentSteps = Array.from(document.querySelectorAll('#gameSteps .step-box p'))
+                .map(p => p.textContent);
+            
+            // Tartibni solishtirish
+            let correctCount = 0;
+            currentSteps.forEach((step, index) => {
+                if (step === gameCorrectOrder[index]) {
+                    correctCount++;
+                }
+            });
+            
+            const percentage = Math.round((correctCount / gameCorrectOrder.length) * 100);
+            
+            if (percentage === 100) {
+                gameResult.innerHTML = `
+                    <div style="background-color: #d1fae5; color: #065f46; padding: 1rem; border-radius: 8px;">
+                        <i class="fas fa-trophy"></i> <strong>Ajoyib!</strong> Siz barcha qadamlarni to'g'ri tartibladingiz! (${percentage}%)
+                    </div>
+                `;
+            } else if (percentage >= 70) {
+                gameResult.innerHTML = `
+                    <div style="background-color: #fef3c7; color: #92400e; padding: 1rem; border-radius: 8px;">
+                        <i class="fas fa-star"></i> <strong>Yaxshi!</strong> Siz ${correctCount} ta qadamni to'g'ri tartibladingiz. (${percentage}%)
+                    </div>
+                `;
+            } else {
+                gameResult.innerHTML = `
+                    <div style="background-color: #fee2e2; color: #991b1b; padding: 1rem; border-radius: 8px;">
+                        <i class="fas fa-redo"></i> <strong>Qayta urinib ko'ring!</strong> Siz faqat ${correctCount} ta qadamni to'g'ri tartibladingiz. (${percentage}%)
+                        <p class="mt-2"><strong>To'g'ri tartib:</strong> ${gameCorrectOrder.join(' → ')}</p>
+                    </div>
+                `;
+            }
+            
+            // Natijani 5 soniyadan keyin tozalash
+            setTimeout(() => {
+                gameResult.innerHTML = '';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
