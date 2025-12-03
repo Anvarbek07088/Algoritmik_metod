@@ -6,6 +6,7 @@
     <title>Vizualizatsiya - Algoritmlarni Tasvirlash</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        /* CSS Reset */
         * {
             margin: 0;
             padding: 0;
@@ -15,6 +16,7 @@
 
         :root {
             --primary: #4f46e5;
+            --primary-dark: #4338ca;
             --secondary: #06b6d4;
             --success: #10b981;
             --warning: #f59e0b;
@@ -22,132 +24,249 @@
             --light: #f8fafc;
             --dark: #1e293b;
             --gray: #64748b;
-            --radius: 8px;
-            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --light-gray: #e2e8f0;
+            --radius: 10px;
+            --radius-sm: 6px;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
         }
 
         body {
             background-color: var(--light);
             color: var(--dark);
             line-height: 1.6;
+            padding-top: 80px; /* Header uchun joy */
         }
 
         .container {
-            max-width: 1000px;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 0 20px;
+        }
+
+        /* Top Bar - Asosiy sahifaga qaytish */
+        .top-bar {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .top-bar-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .page-title {
+                font-size: 1.3rem;
+            }
+            
+            .back-btn {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+            
+            body {
+                padding-top: 120px; /* Kattaroq header uchun */
+            }
         }
 
         /* Header */
-        header {
+        .main-header {
             background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
             color: white;
-            padding: 2rem 0;
+            padding: 3rem 0;
             text-align: center;
-            border-radius: 0 0 20px 20px;
+            border-radius: 0 0 var(--radius) var(--radius);
             margin-bottom: 2rem;
+            box-shadow: var(--shadow);
         }
 
-        header h1 {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
+        .main-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
         }
 
-        header p {
-            opacity: 0.9;
-            max-width: 600px;
+        .main-header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 700px;
             margin: 0 auto;
         }
 
+        @media (max-width: 768px) {
+            .main-header {
+                padding: 2rem 0;
+            }
+            
+            .main-header h1 {
+                font-size: 2rem;
+            }
+            
+            .main-header p {
+                font-size: 1rem;
+                padding: 0 15px;
+            }
+        }
+
         /* Navigation */
-        nav {
+        .nav-tabs {
             display: flex;
             justify-content: center;
-            gap: 1rem;
-            margin: 2rem 0;
+            gap: 10px;
+            margin: 2rem 0 3rem;
             flex-wrap: wrap;
         }
 
         .nav-btn {
             background: white;
-            border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: var(--radius);
+            border: 2px solid var(--light-gray);
+            padding: 12px 24px;
+            border-radius: 50px;
             font-weight: 600;
-            color: var(--primary);
+            color: var(--dark);
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: var(--transition);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             box-shadow: var(--shadow);
+            min-width: 180px;
+            justify-content: center;
         }
 
         .nav-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
         }
 
         .nav-btn.active {
-            background-color: var(--primary);
+            background: var(--primary);
             color: white;
+            border-color: var(--primary);
         }
 
-        /* Main Content */
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                max-width: 300px;
+                padding: 12px 20px;
+            }
+        }
+
+        /* Content Sections */
         .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Styling */
+        .section-card {
             background: white;
             border-radius: var(--radius);
             padding: 2rem;
             box-shadow: var(--shadow);
             margin-bottom: 2rem;
-            display: none;
         }
 
-        .content-section.active {
-            display: block;
-            animation: fadeIn 0.5s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        h2 {
+        .section-title {
             color: var(--primary);
             margin-bottom: 1.5rem;
+            font-size: 1.8rem;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
-        /* Flowchart Section */
-        .flowchart-container {
+        /* Flowchart Demo */
+        .flowchart-demo {
             background: var(--light);
             border-radius: var(--radius);
             padding: 2rem;
             margin: 2rem 0;
-            min-height: 300px;
-            position: relative;
-            overflow: auto;
+            overflow-x: auto;
         }
 
-        .flowchart {
+        .flowchart-container {
+            min-width: 500px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 2rem;
-            min-width: 400px;
+            gap: 30px;
         }
 
         .flow-node {
             width: 200px;
-            padding: 1rem;
+            padding: 1.2rem;
             background: white;
             border-radius: var(--radius);
             text-align: center;
             box-shadow: var(--shadow);
             position: relative;
+            transition: var(--transition);
+        }
+
+        .flow-node:hover {
+            transform: scale(1.05);
         }
 
         .flow-node.start {
@@ -163,7 +282,7 @@
         .flow-node.decision {
             background: var(--warning);
             color: white;
-            width: 150px;
+            width: 160px;
             clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
         }
 
@@ -172,14 +291,15 @@
             color: white;
         }
 
-        .flow-arrow {
-            position: absolute;
+        .flow-connector {
+            position: relative;
+            height: 30px;
             width: 2px;
             background: var(--gray);
-            height: 30px;
+            margin: 0 auto;
         }
 
-        .flow-arrow:after {
+        .flow-connector:after {
             content: '';
             position: absolute;
             bottom: -5px;
@@ -187,6 +307,79 @@
             border-left: 5px solid transparent;
             border-right: 5px solid transparent;
             border-top: 5px solid var(--gray);
+        }
+
+        .flow-branch {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .flowchart-demo {
+                padding: 1.5rem;
+            }
+            
+            .flowchart-container {
+                min-width: 300px;
+                gap: 20px;
+            }
+            
+            .flow-node {
+                width: 170px;
+                padding: 1rem;
+            }
+            
+            .flow-branch {
+                gap: 30px;
+            }
+        }
+
+        /* Flowchart Elements Grid */
+        .elements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .element-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--primary);
+        }
+
+        .element-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .element-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .elements-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .element-card {
+                padding: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .elements-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* Flowchart Builder */
@@ -197,7 +390,7 @@
             margin-top: 2rem;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 992px) {
             .flow-builder {
                 grid-template-columns: 1fr;
             }
@@ -207,50 +400,80 @@
             background: var(--light);
             border-radius: var(--radius);
             padding: 1.5rem;
+            border: 2px solid var(--light-gray);
         }
 
         .palette-title {
-            font-weight: 600;
-            margin-bottom: 1rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
             color: var(--primary);
+            font-size: 1.2rem;
         }
 
         .palette-item {
             background: white;
             padding: 1rem;
             margin-bottom: 1rem;
-            border-radius: var(--radius);
+            border-radius: var(--radius-sm);
             cursor: move;
             text-align: center;
             box-shadow: var(--shadow);
-            transition: transform 0.2s ease;
+            transition: var(--transition);
+            border: 2px solid transparent;
         }
 
         .palette-item:hover {
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
         }
 
-        .canvas {
-            background: white;
-            border: 2px dashed var(--gray);
+        .canvas-container {
+            border: 2px dashed var(--light-gray);
             border-radius: var(--radius);
             min-height: 400px;
-            padding: 1rem;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .canvas-placeholder {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--gray);
+            text-align: center;
         }
 
         .canvas-node {
             position: absolute;
-            padding: 0.75rem 1rem;
+            padding: 1rem;
             background: var(--primary);
             color: white;
-            border-radius: var(--radius);
+            border-radius: var(--radius-sm);
             cursor: pointer;
             max-width: 150px;
             text-align: center;
+            box-shadow: var(--shadow);
+            user-select: none;
+            z-index: 10;
+        }
+
+        .canvas-node:hover {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .node-connector {
+            position: absolute;
+            width: 2px;
+            background: var(--gray);
+            transform-origin: top center;
+            z-index: 1;
         }
 
         /* Code Visualization */
-        .code-visual {
+        .code-section {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 2rem;
@@ -258,53 +481,70 @@
         }
 
         @media (max-width: 768px) {
-            .code-visual {
+            .code-section {
                 grid-template-columns: 1fr;
             }
         }
 
         .code-block {
             background: #1e1e1e;
-            color: #d4d4d4;
-            padding: 1.5rem;
             border-radius: var(--radius);
+            padding: 1.5rem;
+            overflow-x: auto;
             font-family: 'Courier New', monospace;
             font-size: 14px;
-            overflow-x: auto;
-            min-height: 200px;
+            line-height: 1.5;
         }
 
-        .code-block .keyword {
+        .code-line {
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .code-keyword {
             color: #569cd6;
         }
 
-        .code-block .function {
+        .code-function {
             color: #dcdcaa;
         }
 
-        .code-block .string {
+        .code-string {
             color: #ce9178;
         }
 
-        .code-block .comment {
+        .code-comment {
             color: #6a9955;
         }
 
-        .visualization {
-            background: var(--light);
-            border-radius: var(--radius);
-            padding: 1.5rem;
+        .code-number {
+            color: #b5cea8;
         }
 
-        .visual-step {
+        .visualization-steps {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .step-card {
             background: white;
-            padding: 1rem;
+            border-radius: var(--radius-sm);
+            padding: 1.2rem;
             margin-bottom: 1rem;
-            border-radius: var(--radius);
             box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .step-card:hover {
+            transform: translateX(5px);
+        }
+
+        .step-header {
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 12px;
+            margin-bottom: 8px;
         }
 
         .step-number {
@@ -317,35 +557,74 @@
             align-items: center;
             justify-content: center;
             font-weight: bold;
+            font-size: 0.9rem;
         }
 
-        /* Tools Section */
+        /* Tools Grid */
         .tools-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
             gap: 1.5rem;
             margin-top: 2rem;
         }
 
         .tool-card {
-            background: var(--light);
+            background: white;
             border-radius: var(--radius);
-            padding: 1.5rem;
+            padding: 1.8rem;
             text-align: center;
-            transition: transform 0.3s ease;
-            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--primary);
         }
 
         .tool-card:hover {
             transform: translateY(-5px);
-            background: white;
-            box-shadow: var(--shadow);
+            box-shadow: var(--shadow-lg);
         }
 
         .tool-icon {
-            font-size: 2rem;
+            font-size: 2.5rem;
             color: var(--primary);
-            margin-bottom: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .tool-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+        }
+
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .benefit-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: var(--transition);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .benefit-icon {
+            color: var(--success);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            margin-top: 3px;
         }
 
         /* Controls */
@@ -357,210 +636,372 @@
         }
 
         .btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 0.75rem 1.5rem;
+            padding: 12px 24px;
             border-radius: var(--radius);
-            cursor: pointer;
             font-weight: 600;
-            transition: all 0.3s ease;
+            cursor: pointer;
+            transition: var(--transition);
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
+            border: 2px solid transparent;
+            text-decoration: none;
         }
 
-        .btn:hover {
-            background: var(--secondary);
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
             transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
         }
 
         .btn-secondary {
             background: var(--secondary);
+            color: white;
         }
 
-        .btn-success {
-            background: var(--success);
+        .btn-secondary:hover {
+            background: #0891b2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
         }
 
         /* Footer */
         footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .footer-content {
             text-align: center;
-            padding: 2rem 0;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
             color: var(--gray);
-            margin-top: 3rem;
-            border-top: 1px solid #e2e8f0;
+            margin-top: 2rem;
+            font-size: 0.9rem;
         }
 
-        /* Utility */
-        .hidden {
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
             display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
         }
 
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+                position: absolute;
+                right: 20px;
+                top: 15px;
+            }
+            
+            .nav-tabs {
+                display: none;
+                flex-direction: column;
+                background: white;
+                border-radius: var(--radius);
+                padding: 1rem;
+                box-shadow: var(--shadow-lg);
+                position: absolute;
+                top: 100%;
+                left: 20px;
+                right: 20px;
+                z-index: 1000;
+            }
+            
+            .nav-tabs.active {
+                display: flex;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .mt-1 { margin-top: 1rem; }
         .mt-2 { margin-top: 2rem; }
+        .mt-3 { margin-top: 3rem; }
+        .mb-1 { margin-bottom: 1rem; }
         .mb-2 { margin-bottom: 2rem; }
+        .mb-3 { margin-bottom: 3rem; }
         .text-center { text-align: center; }
+        .text-muted { color: var(--gray); }
     </style>
 </head>
 <body>
-    <header>
+    <!-- Top Bar with Back Button -->
+    <div class="top-bar">
         <div class="container">
-            <h1><i class="fas fa-project-diagram"></i> Vizualizatsiya</h1>
+            <div class="top-bar-content">
+                <div class="page-title">
+                    <i class="fas fa-project-diagram"></i>
+                    Vizualizatsiya
+                </div>
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Asosiy sahifaga qaytish
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <h1>Algoritmlarni Vizual Tasvirlash</h1>
             <p>Flowchart va qadamli diagrammalar orqali algoritm oqimini ko'rsatish</p>
         </div>
     </header>
 
     <div class="container">
-        <!-- Navigation -->
-        <nav>
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs" id="navTabs">
             <button class="nav-btn active" data-target="flowchart">
-                <i class="fas fa-sitemap"></i> Flowchart
+                <i class="fas fa-sitemap"></i>
+                Flowchart
             </button>
             <button class="nav-btn" data-target="builder">
-                <i class="fas fa-pencil-ruler"></i> Flowchart Yaratish
+                <i class="fas fa-pencil-ruler"></i>
+                Flowchart Yaratish
             </button>
             <button class="nav-btn" data-target="visualization">
-                <i class="fas fa-code"></i> Kod Vizualizatsiyasi
+                <i class="fas fa-code"></i>
+                Kod Vizualizatsiyasi
             </button>
             <button class="nav-btn" data-target="tools">
-                <i class="fas fa-tools"></i> Vositalar
+                <i class="fas fa-tools"></i>
+                Vositalar
             </button>
         </nav>
 
         <!-- Flowchart Section -->
         <section class="content-section active" id="flowchart">
-            <h2><i class="fas fa-sitemap"></i> Flowchart nima?</h2>
-            <p>Flowchart - bu algoritm yoki jarayonning vizual tasviri bo'lib, turli shakllar va o'qlar yordamida harakatlar ketma-ketligini ko'rsatadi.</p>
-            
-            <div class="flowchart-container">
-                <h3 class="text-center">Oddiy Flowchart: Sonni tekshirish algoritmi</h3>
-                <div class="flowchart">
-                    <div class="flow-node start">
-                        <i class="fas fa-play"></i> START
-                    </div>
-                    <div class="flow-arrow"></div>
-                    <div class="flow-node process">
-                        Sonni o'qing (n)
-                    </div>
-                    <div class="flow-arrow"></div>
-                    <div class="flow-node decision">
-                        n > 0?
-                    </div>
-                    <div class="flow-arrow"></div>
-                    <div style="display: flex; gap: 3rem; margin-top: 2rem;">
-                        <div style="text-align: center;">
-                            <div style="color: var(--success); font-weight: bold;">HA</div>
-                            <div class="flow-node process">Musbat son</div>
-                            <div class="flow-arrow"></div>
-                            <div class="flow-node end">
-                                <i class="fas fa-flag-checkered"></i> END
-                            </div>
+            <div class="section-card">
+                <h2 class="section-title">
+                    <i class="fas fa-sitemap"></i>
+                    Flowchart nima?
+                </h2>
+                <p>Flowchart - bu algoritm yoki jarayonning vizual tasviri bo'lib, turli shakllar va o'qlar yordamida harakatlar ketma-ketligini ko'rsatadi.</p>
+                
+                <div class="flowchart-demo mt-2">
+                    <h3 class="text-center mb-2">Oddiy Flowchart: Sonni tekshirish algoritmi</h3>
+                    <div class="flowchart-container">
+                        <div class="flow-node start">
+                            <i class="fas fa-play"></i> START
                         </div>
-                        <div style="text-align: center;">
-                            <div style="color: var(--danger); font-weight: bold;">YO'Q</div>
-                            <div class="flow-node process">Manfiy yoki 0</div>
-                            <div class="flow-arrow"></div>
-                            <div class="flow-node end">
-                                <i class="fas fa-flag-checkered"></i> END
+                        <div class="flow-connector"></div>
+                        <div class="flow-node process">
+                            Sonni o'qing (n)
+                        </div>
+                        <div class="flow-connector"></div>
+                        <div class="flow-node decision">
+                            n > 0?
+                        </div>
+                        <div class="flow-connector"></div>
+                        <div class="flow-branch">
+                            <div class="branch-item">
+                                <div class="branch-label" style="color: var(--success); font-weight: bold;">HA</div>
+                                <div class="flow-connector"></div>
+                                <div class="flow-node process">Musbat son</div>
+                                <div class="flow-connector"></div>
+                                <div class="flow-node end">
+                                    <i class="fas fa-flag-checkered"></i> END
+                                </div>
+                            </div>
+                            <div class="branch-item">
+                                <div class="branch-label" style="color: var(--danger); font-weight: bold;">YO'Q</div>
+                                <div class="flow-connector"></div>
+                                <div class="flow-node process">Manfiy yoki 0</div>
+                                <div class="flow-connector"></div>
+                                <div class="flow-node end">
+                                    <i class="fas fa-flag-checkered"></i> END
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="mt-2">
-                <h3>Flowchart elementlari:</h3>
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
-                    <div style="background: var(--success); color: white; padding: 1rem; border-radius: var(--radius); text-align: center;">
-                        <i class="fas fa-play"></i><br>
-                        <strong>Start/End</strong><br>
-                        Boshlanish va tugash
-                    </div>
-                    <div style="background: var(--primary); color: white; padding: 1rem; border-radius: var(--radius); text-align: center;">
-                        <i class="fas fa-cog"></i><br>
-                        <strong>Process</strong><br>
-                        Amal yoki hisoblash
-                    </div>
-                    <div style="background: var(--warning); color: white; padding: 1rem; border-radius: var(--radius); text-align: center; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);">
-                        <i class="fas fa-question"></i><br>
-                        <strong>Decision</strong><br>
-                        Shartli tarmoqlash
-                    </div>
-                    <div style="background: var(--secondary); color: white; padding: 1rem; border-radius: var(--radius); text-align: center;">
-                        <i class="fas fa-arrow-right"></i><br>
-                        <strong>O'q</strong><br>
-                        Harakat yo'nalishi
+                <div class="mt-3">
+                    <h3 class="section-title">
+                        <i class="fas fa-shapes"></i>
+                        Flowchart elementlari
+                    </h3>
+                    <div class="elements-grid">
+                        <div class="element-card">
+                            <div class="element-icon">
+                                <i class="fas fa-play"></i>
+                            </div>
+                            <h4>Start/End</h4>
+                            <p class="text-muted">Boshlanish va tugash nuqtalari</p>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            <h4>Process</h4>
+                            <p class="text-muted">Amal yoki hisoblash</p>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">
+                                <i class="fas fa-question"></i>
+                            </div>
+                            <h4>Decision</h4>
+                            <p class="text-muted">Shartli tarmoqlash</p>
+                        </div>
+                        <div class="element-card">
+                            <div class="element-icon">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                            <h4>O'q</h4>
+                            <p class="text-muted">Harakat yo'nalishi</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Flowchart Builder -->
+        <!-- Flowchart Builder Section -->
         <section class="content-section" id="builder">
-            <h2><i class="fas fa-pencil-ruler"></i> O'zingizning flowchartingizni yarating</h2>
-            
-            <div class="flow-builder">
-                <div class="node-palette">
-                    <div class="palette-title">Elementlar:</div>
-                    <div class="palette-item start-node" draggable="true">
-                        <i class="fas fa-play"></i> Start
+            <div class="section-card">
+                <h2 class="section-title">
+                    <i class="fas fa-pencil-ruler"></i>
+                    O'zingizning flowchartingizni yarating
+                </h2>
+                <p class="text-muted">Elementlarni sudrab tashlang va o'zgartiring</p>
+                
+                <div class="flow-builder">
+                    <div class="node-palette">
+                        <div class="palette-title">Elementlar palitrasi:</div>
+                        <div class="palette-item start-node" draggable="true">
+                            <i class="fas fa-play"></i> Start
+                        </div>
+                        <div class="palette-item process-node" draggable="true">
+                            <i class="fas fa-cog"></i> Process
+                        </div>
+                        <div class="palette-item decision-node" draggable="true">
+                            <i class="fas fa-question"></i> Decision
+                        </div>
+                        <div class="palette-item end-node" draggable="true">
+                            <i class="fas fa-flag-checkered"></i> End
+                        </div>
                     </div>
-                    <div class="palette-item process-node" draggable="true">
-                        <i class="fas fa-cog"></i> Process
-                    </div>
-                    <div class="palette-item decision-node" draggable="true">
-                        <i class="fas fa-question"></i> Decision
-                    </div>
-                    <div class="palette-item end-node" draggable="true">
-                        <i class="fas fa-flag-checkered"></i> End
+                    
+                    <div class="canvas-container" id="flowCanvas">
+                        <div class="canvas-placeholder">
+                            <i class="fas fa-mouse-pointer" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <p>Elementlarni sudrab bu yerga tashlang</p>
+                        </div>
                     </div>
                 </div>
                 
-                <div class="canvas" id="flowCanvas">
-                    <p style="color: var(--gray); text-align: center; margin-top: 150px;">Elementlarni sudrab bu yerga tashlang</p>
-                </div>
-            </div>
-            
-            <div class="controls">
-                <button class="btn" id="clearCanvas">
-                    <i class="fas fa-trash"></i> Tozalash
-                </button>
-                <button class="btn btn-success" id="saveCanvas">
-                    <i class="fas fa-save"></i> Saqlash
-                </button>
-            </div>
-        </section>
-
-        <!-- Code Visualization -->
-        <section class="content-section" id="visualization">
-            <h2><i class="fas fa-code"></i> Kodni diagrammaga aylantirish</h2>
-            
-            <div class="code-visual">
-                <div>
-                    <h3>JavaScript kodi:</h3>
-                    <div class="code-block">
-                        <span class="keyword">function</span> 
-                        <span class="function">checkNumber</span>(n) {<br>
-                        &nbsp;&nbsp;<span class="keyword">if</span> (n > <span class="number">0</span>) {<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="function">console</span>.<span class="function">log</span>(<span class="string">"Musbat son"</span>);<br>
-                        &nbsp;&nbsp;} <span class="keyword">else</span> <span class="keyword">if</span> (n < <span class="number">0</span>) {<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="function">console</span>.<span class="function">log</span>(<span class="string">"Manfiy son"</span>);<br>
-                        &nbsp;&nbsp;} <span class="keyword">else</span> {<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="function">console</span>.<span class="function">log</span>(<span class="string">"Son nolga teng"</span>);<br>
-                        &nbsp;&nbsp;}<br>
-                        }
-                    </div>
-                    <button class="btn mt-2" id="visualizeCode">
-                        <i class="fas fa-eye"></i> Vizualizatsiya qilish
+                <div class="controls">
+                    <button class="btn btn-primary" id="clearCanvas">
+                        <i class="fas fa-trash"></i>
+                        Tozalash
+                    </button>
+                    <button class="btn btn-secondary" id="saveCanvas">
+                        <i class="fas fa-save"></i>
+                        Saqlash
+                    </button>
+                    <button class="btn btn-outline" id="addConnection">
+                        <i class="fas fa-link"></i>
+                        Ulanish qo'shish
                     </button>
                 </div>
+            </div>
+        </section>
+
+        <!-- Code Visualization Section -->
+        <section class="content-section" id="visualization">
+            <div class="section-card">
+                <h2 class="section-title">
+                    <i class="fas fa-code"></i>
+                    Kodni diagrammaga aylantirish
+                </h2>
                 
-                <div>
-                    <h3>Vizualizatsiya:</h3>
-                    <div class="visualization" id="codeVisualization">
-                        <p style="color: var(--gray); text-align: center; padding: 3rem 0;">
-                            Vizualizatsiyani ko'rish uchun tugmani bosing
-                        </p>
+                <div class="code-section">
+                    <div>
+                        <h3 class="mb-2">JavaScript kodi:</h3>
+                        <div class="code-block">
+                            <code>
+                                <span class="code-keyword">function</span> 
+                                <span class="code-function">checkNumber</span>(n) {<br>
+                                &nbsp;&nbsp;<span class="code-keyword">if</span> (n > <span class="code-number">0</span>) {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">console</span>.<span class="code-function">log</span>(<span class="code-string">"Musbat son"</span>);<br>
+                                &nbsp;&nbsp;} <span class="code-keyword">else</span> <span class="code-keyword">if</span> (n < <span class="code-number">0</span>) {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">console</span>.<span class="code-function">log</span>(<span class="code-string">"Manfiy son"</span>);<br>
+                                &nbsp;&nbsp;} <span class="code-keyword">else</span> {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">console</span>.<span class="code-function">log</span>(<span class="code-string">"Son nolga teng"</span>);<br>
+                                &nbsp;&nbsp;}<br>
+                                }
+                            </code>
+                        </div>
+                        <button class="btn btn-primary mt-2" id="visualizeCode">
+                            <i class="fas fa-eye"></i>
+                            Vizualizatsiya qilish
+                        </button>
+                    </div>
+                    
+                    <div>
+                        <h3 class="mb-2">Vizualizatsiya:</h3>
+                        <div class="visualization-steps" id="codeVisualization">
+                            <div class="text-center text-muted" style="padding: 4rem 0;">
+                                <i class="fas fa-code" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                                <p>Vizualizatsiyani ko'rish uchun tugmani bosing</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -568,73 +1009,131 @@
 
         <!-- Tools Section -->
         <section class="content-section" id="tools">
-            <h2><i class="fas fa-tools"></i> Vizualizatsiya vositalari</h2>
-            
-            <div class="tools-grid">
-                <div class="tool-card">
-                    <div class="tool-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <h3>Lucidchart</h3>
-                    <p>Onlayn diagramma va flowchart yaratish vositasi</p>
-                </div>
+            <div class="section-card">
+                <h2 class="section-title">
+                    <i class="fas fa-tools"></i>
+                    Vizualizatsiya vositalari
+                </h2>
                 
-                <div class="tool-card">
-                    <div class="tool-icon">
-                        <i class="fas fa-draw-polygon"></i>
-                    </div>
-                    <h3>Draw.io</h3>
-                    <p>Bepul flowchart va diagramma yaratish dasturi</p>
-                </div>
-                
-                <div class="tool-card">
-                    <div class="tool-icon">
-                        <i class="fas fa-project-diagram"></i>
-                    </div>
-                    <h3>Miro</h3>
-                    <p>Jamoa bilan ishlash uchun oqim diagrammalari</p>
-                </div>
-                
-                <div class="tool-card">
-                    <div class="tool-icon">
-                        <i class="fas fa-code-branch"></i>
-                    </div>
-                    <h3>Whimsical</h3>
-                    <p>Oddiy va tez diagrammalar yaratish</p>
-                </div>
-            </div>
-            
-            <div class="mt-2">
-                <h3>Vizualizatsiya afzalliklari:</h3>
-                <div style="background: var(--light); padding: 1.5rem; border-radius: var(--radius); margin-top: 1rem;">
-                    <div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1rem;">
-                        <i class="fas fa-check-circle" style="color: var(--success);"></i>
-                        <div>
-                            <strong>Murakkab algoritmlarni tushunish osonlashadi</strong>
-                            <p style="color: var(--gray); font-size: 0.9rem;">Vizual tasvir matnga qaraganda tezroq tushuniladi</p>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-chart-line"></i>
                         </div>
+                        <h3 class="tool-name">Lucidchart</h3>
+                        <p class="text-muted">Onlayn diagramma va flowchart yaratish vositasi</p>
+                        <button class="btn btn-outline mt-1" style="width: 100%;">
+                            <i class="fas fa-external-link-alt"></i>
+                            O'tish
+                        </button>
                     </div>
-                    <div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1rem;">
-                        <i class="fas fa-check-circle" style="color: var(--success);"></i>
-                        <div>
-                            <strong>Xatolarni topish qulay</strong>
-                            <p style="color: var(--gray); font-size: 0.9rem;">Oqimdagi muammolarni ko'rish oson</p>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-draw-polygon"></i>
                         </div>
+                        <h3 class="tool-name">Draw.io</h3>
+                        <p class="text-muted">Bepul flowchart va diagramma yaratish dasturi</p>
+                        <button class="btn btn-outline mt-1" style="width: 100%;">
+                            <i class="fas fa-external-link-alt"></i>
+                            O'tish
+                        </button>
                     </div>
-                    <div style="display: flex; align-items: start; gap: 1rem;">
-                        <i class="fas fa-check-circle" style="color: var(--success);"></i>
-                        <div>
-                            <strong>Jamoa bilan muloqotni yaxshilaydi</strong>
-                            <p style="color: var(--gray); font-size: 0.9rem;">Hamma bir xil diagrammani ko'radi</p>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h3 class="tool-name">Miro</h3>
+                        <p class="text-muted">Jamoa bilan ishlash uchun oqim diagrammalari</p>
+                        <button class="btn btn-outline mt-1" style="width: 100%;">
+                            <i class="fas fa-external-link-alt"></i>
+                            O'tish
+                        </button>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-code-branch"></i>
+                        </div>
+                        <h3 class="tool-name">Whimsical</h3>
+                        <p class="text-muted">Oddiy va tez diagrammalar yaratish</p>
+                        <button class="btn btn-outline mt-1" style="width: 100%;">
+                            <i class="fas fa-external-link-alt"></i>
+                            O'tish
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="mt-3">
+                    <h3 class="section-title">
+                        <i class="fas fa-star"></i>
+                        Vizualizatsiya afzalliklari
+                    </h3>
+                    <div class="benefits-grid">
+                        <div class="benefit-card">
+                            <div class="benefit-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h4>Murakkab algoritmlarni tushunish osonlashadi</h4>
+                                <p class="text-muted">Vizual tasvir matnga qaraganda tezroq tushuniladi</p>
+                            </div>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h4>Xatolarni topish qulay</h4>
+                                <p class="text-muted">Oqimdagi muammolarni ko'rish oson</p>
+                            </div>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h4>Jamoa bilan muloqotni yaxshilaydi</h4>
+                                <p class="text-muted">Hamma bir xil diagrammani ko'radi</p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Footer -->
         <footer>
-            <p>© 2025 Algoritmik Tafakkur. Barcha huquqlar himoyalangan.</p>
-            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Vizualizatsiya - algoritmlarni yaxshiroq tushunishning kaliti</p>
+            <div class="container">
+                <div class="footer-content">
+                    <h3>Algoritmik Tafakkur</h3>
+                    <p>Vizualizatsiya - algoritmlarni yaxshiroq tushunishning kaliti</p>
+                    
+                    <div class="footer-links">
+                        <a href="#">
+                            <i class="fas fa-home"></i>
+                            Asosiy sahifa
+                        </a>
+                        <a href="#">
+                            <i class="fas fa-book"></i>
+                            Darslar
+                        </a>
+                        <a href="#">
+                            <i class="fas fa-gamepad"></i>
+                            O'yinlar
+                        </a>
+                        <a href="#">
+                            <i class="fas fa-envelope"></i>
+                            Aloqa
+                        </a>
+                    </div>
+                    
+                    <p class="copyright">
+                        © 2025 Algoritmik Tafakkur. Barcha huquqlar himoyalangan.
+                    </p>
+                </div>
+            </div>
         </footer>
     </div>
 
@@ -647,7 +1146,28 @@
         const saveCanvasBtn = document.getElementById('saveCanvas');
         const visualizeCodeBtn = document.getElementById('visualizeCode');
         const codeVisualization = document.getElementById('codeVisualization');
-        
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navTabs = document.getElementById('navTabs');
+
+        // Mobile menu toggle
+        mobileMenuToggle.addEventListener('click', () => {
+            navTabs.classList.toggle('active');
+            const icon = mobileMenuToggle.querySelector('i');
+            if (navTabs.classList.contains('active')) {
+                icon.className = 'fas fa-times';
+            } else {
+                icon.className = 'fas fa-bars';
+            }
+        });
+
+        // Hide mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navTabs.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
+                navTabs.classList.remove('active');
+                mobileMenuToggle.querySelector('i').className = 'fas fa-bars';
+            }
+        });
+
         // Navigation funksiyasi
         navBtns.forEach(btn => {
             btn.addEventListener('click', () => {
@@ -664,11 +1184,26 @@
                         section.classList.add('active');
                     }
                 });
+                
+                // Mobile menyuni yopish
+                if (window.innerWidth <= 768) {
+                    navTabs.classList.remove('active');
+                    mobileMenuToggle.querySelector('i').className = 'fas fa-bars';
+                }
+                
+                // Scroll to top of section
+                window.scrollTo({
+                    top: 180,
+                    behavior: 'smooth'
+                });
             });
         });
         
         // Flowchart Builder funksiyalari
         let nodeCount = 0;
+        let connections = [];
+        let isConnecting = false;
+        let startConnector = null;
         
         // Elementlarni drag qilish
         document.querySelectorAll('.palette-item').forEach(item => {
@@ -680,14 +1215,20 @@
         // Canvasga drop qilish
         flowCanvas.addEventListener('dragover', (e) => {
             e.preventDefault();
+            flowCanvas.style.borderColor = 'var(--primary)';
+        });
+        
+        flowCanvas.addEventListener('dragleave', () => {
+            flowCanvas.style.borderColor = 'var(--light-gray)';
         });
         
         flowCanvas.addEventListener('drop', (e) => {
             e.preventDefault();
+            flowCanvas.style.borderColor = 'var(--light-gray)';
             const type = e.dataTransfer.getData('text/plain');
             const rect = flowCanvas.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
+            const x = e.clientX - rect.left - 75; // Markazga joylashtirish
+            const y = e.clientY - rect.top - 25;
             
             createNode(type, x, y);
         });
@@ -699,25 +1240,35 @@
             node.className = 'canvas-node';
             node.style.left = x + 'px';
             node.style.top = y + 'px';
+            node.dataset.id = `node-${nodeCount}`;
             
             if (type.includes('start-node')) {
                 node.innerHTML = `<i class="fas fa-play"></i> Start`;
                 node.style.background = 'var(--success)';
+                node.dataset.type = 'start';
             } else if (type.includes('process-node')) {
                 node.innerHTML = `<i class="fas fa-cog"></i> Process ${nodeCount}`;
                 node.style.background = 'var(--primary)';
+                node.dataset.type = 'process';
             } else if (type.includes('decision-node')) {
                 node.innerHTML = `<i class="fas fa-question"></i> Decision`;
                 node.style.background = 'var(--warning)';
+                node.dataset.type = 'decision';
             } else if (type.includes('end-node')) {
                 node.innerHTML = `<i class="fas fa-flag-checkered"></i> End`;
                 node.style.background = 'var(--danger)';
+                node.dataset.type = 'end';
             }
             
             // Node ni o'chirish uchun click
             node.addEventListener('click', (e) => {
                 if (e.ctrlKey) {
                     node.remove();
+                    // Ulanishlarni o'chirish
+                    connections = connections.filter(conn => 
+                        conn.from !== node.dataset.id && conn.to !== node.dataset.id
+                    );
+                    updateConnections();
                 }
             });
             
@@ -726,10 +1277,12 @@
             let offsetX, offsetY;
             
             node.addEventListener('mousedown', (e) => {
-                isDragging = true;
-                offsetX = e.clientX - node.getBoundingClientRect().left;
-                offsetY = e.clientY - node.getBoundingClientRect().top;
-                node.style.zIndex = '1000';
+                if (e.button === 0) { // Left click only
+                    isDragging = true;
+                    offsetX = e.clientX - node.getBoundingClientRect().left;
+                    offsetY = e.clientY - node.getBoundingClientRect().top;
+                    node.style.zIndex = '1000';
+                }
             });
             
             document.addEventListener('mousemove', (e) => {
@@ -745,71 +1298,164 @@
                 
                 node.style.left = newX + 'px';
                 node.style.top = newY + 'px';
+                updateConnections();
             });
             
             document.addEventListener('mouseup', () => {
                 isDragging = false;
-                node.style.zIndex = '1';
+                node.style.zIndex = '10';
             });
             
             flowCanvas.appendChild(node);
+        }
+        
+        // Ulanishlarni yangilash
+        function updateConnections() {
+            // Eski ulanishlarni o'chirish
+            document.querySelectorAll('.node-connector').forEach(conn => conn.remove());
+            
+            // Yangi ulanishlarni chizish
+            connections.forEach(conn => {
+                const fromNode = document.querySelector(`[data-id="${conn.from}"]`);
+                const toNode = document.querySelector(`[data-id="${conn.to}"]`);
+                
+                if (fromNode && toNode) {
+                    const fromRect = fromNode.getBoundingClientRect();
+                    const toRect = toNode.getBoundingClientRect();
+                    const canvasRect = flowCanvas.getBoundingClientRect();
+                    
+                    const x1 = fromRect.left + fromRect.width/2 - canvasRect.left;
+                    const y1 = fromRect.top + fromRect.height - canvasRect.top;
+                    const x2 = toRect.left + toRect.width/2 - canvasRect.left;
+                    const y2 = toRect.top - canvasRect.top;
+                    
+                    const length = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+                    const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+                    
+                    const connector = document.createElement('div');
+                    connector.className = 'node-connector';
+                    connector.style.width = length + 'px';
+                    connector.style.height = '2px';
+                    connector.style.left = x1 + 'px';
+                    connector.style.top = y1 + 'px';
+                    connector.style.transform = `rotate(${angle}deg)`;
+                    
+                    flowCanvas.appendChild(connector);
+                }
+            });
         }
         
         // Canvasni tozalash
         clearCanvasBtn.addEventListener('click', () => {
             if (confirm('Barcha elementlarni o\'chirishni tasdiqlaysizmi?')) {
                 flowCanvas.querySelectorAll('.canvas-node').forEach(node => node.remove());
+                flowCanvas.querySelectorAll('.node-connector').forEach(conn => conn.remove());
                 nodeCount = 0;
+                connections = [];
             }
         });
         
         // Saqlash funksiyasi
         saveCanvasBtn.addEventListener('click', () => {
-            alert('Flowchart saqlandi! (Demo rejim)');
+            const nodeCount = flowCanvas.querySelectorAll('.canvas-node').length;
+            alert(`Flowchart saqlandi! (${nodeCount} ta element)`);
+        });
+        
+        // Ulanish qo'shish tugmasi
+        document.getElementById('addConnection')?.addEventListener('click', () => {
+            isConnecting = !isConnecting;
+            const btn = document.getElementById('addConnection');
+            
+            if (isConnecting) {
+                btn.innerHTML = '<i class="fas fa-times"></i> Ulanishni bekor qilish';
+                btn.classList.add('btn-secondary');
+                btn.classList.remove('btn-outline');
+                alert('Ulanish rejimi: Birinchi, so\'ngra ikkinchi node ni bosing');
+            } else {
+                btn.innerHTML = '<i class="fas fa-link"></i> Ulanish qo\'shish';
+                btn.classList.remove('btn-secondary');
+                btn.classList.add('btn-outline');
+                startConnector = null;
+            }
+        });
+        
+        // Node larni ulash
+        flowCanvas.addEventListener('click', (e) => {
+            if (!isConnecting) return;
+            
+            const node = e.target.closest('.canvas-node');
+            if (!node) return;
+            
+            if (!startConnector) {
+                startConnector = node.dataset.id;
+                node.style.boxShadow = '0 0 0 3px var(--success)';
+            } else {
+                const endConnector = node.dataset.id;
+                
+                if (startConnector !== endConnector) {
+                    connections.push({
+                        from: startConnector,
+                        to: endConnector
+                    });
+                    updateConnections();
+                }
+                
+                // Reset
+                document.querySelectorAll('.canvas-node').forEach(n => {
+                    n.style.boxShadow = '';
+                });
+                startConnector = null;
+                isConnecting = false;
+                
+                const btn = document.getElementById('addConnection');
+                btn.innerHTML = '<i class="fas fa-link"></i> Ulanish qo\'shish';
+                btn.classList.remove('btn-secondary');
+                btn.classList.add('btn-outline');
+            }
         });
         
         // Kodni vizualizatsiya qilish
         visualizeCodeBtn.addEventListener('click', () => {
             codeVisualization.innerHTML = `
-                <div class="visual-step">
-                    <div class="step-number">1</div>
-                    <div>
-                        <strong>Funksiya chaqiruvi</strong>
-                        <p>checkNumber(n) funksiyasi chaqiriladi</p>
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <h4>Funksiya chaqiruvi</h4>
                     </div>
+                    <p>checkNumber(n) funksiyasi chaqiriladi</p>
                 </div>
-                <div class="visual-step">
-                    <div class="step-number">2</div>
-                    <div>
-                        <strong>Shart tekshirish</strong>
-                        <p>n > 0 sharti tekshiriladi</p>
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <h4>Shart tekshirish</h4>
                     </div>
+                    <p>n > 0 sharti tekshiriladi</p>
                 </div>
-                <div class="visual-step">
-                    <div class="step-number">3</div>
-                    <div>
-                        <strong>Ijobiy holat</strong>
-                        <p>Agar shart to'g'ri bo'lsa: "Musbat son" chiqariladi</p>
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <h4>Ijobiy holat</h4>
                     </div>
+                    <p>Agar shart to'g'ri bo'lsa: "Musbat son" chiqariladi</p>
                 </div>
-                <div class="visual-step">
-                    <div class="step-number">4</div>
-                    <div>
-                        <strong>Salbiy holat</strong>
-                        <p>Aks holda n < 0 tekshiriladi</p>
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">4</div>
+                        <h4>Salbiy holat</h4>
                     </div>
+                    <p>Aks holda n < 0 tekshiriladi</p>
                 </div>
-                <div class="visual-step">
-                    <div class="step-number">5</div>
-                    <div>
-                        <strong>Yakuniy holat</strong>
-                        <p>Agar ikkala shart ham yolg'on bo'lsa: "Son nolga teng" chiqariladi</p>
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">5</div>
+                        <h4>Yakuniy holat</h4>
                     </div>
+                    <p>Agar ikkala shart ham yolg'on bo'lsa: "Son nolga teng" chiqariladi</p>
                 </div>
             `;
             
             // Animatsiya qo'shish
-            const steps = codeVisualization.querySelectorAll('.visual-step');
+            const steps = codeVisualization.querySelectorAll('.step-card');
             steps.forEach((step, index) => {
                 setTimeout(() => {
                     step.style.opacity = '0';
@@ -820,7 +1466,7 @@
                         step.style.opacity = '1';
                         step.style.transform = 'translateX(0)';
                     }, 50);
-                }, index * 300);
+                }, index * 200);
             });
         });
         
@@ -829,11 +1475,25 @@
             // Avtomatik demo flowchart yaratish
             setTimeout(() => {
                 const rect = flowCanvas.getBoundingClientRect();
-                createNode('start-node', rect.width / 2 - 75, 50);
-                createNode('process-node', rect.width / 2 - 75, 150);
-                createNode('decision-node', rect.width / 2 - 75, 250);
-                createNode('end-node', rect.width / 2 - 75, 350);
-            }, 1000);
+                createNode('start-node', rect.width/2 - 75, 50);
+                createNode('process-node', rect.width/2 - 75, 150);
+                createNode('decision-node', rect.width/2 - 75, 250);
+                createNode('end-node', rect.width/2 - 75, 400);
+                
+                // Ulanishlarni qo'shish
+                setTimeout(() => {
+                    connections = [
+                        { from: 'node-1', to: 'node-2' },
+                        { from: 'node-2', to: 'node-3' }
+                    ];
+                    updateConnections();
+                }, 100);
+            }, 500);
+        });
+
+        // Responsive behavior for canvas
+        window.addEventListener('resize', () => {
+            updateConnections();
         });
     </script>
 </body>
